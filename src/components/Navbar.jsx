@@ -1,26 +1,53 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, MessageCircle, Users } from 'lucide-react'
 import { NAV_LINKS, SERVER } from '../data/config'
+import { copyText } from '../lib/copy'
 
 function StatusPill({ status }) {
   const { loading, online, players, max } = status
+  const [copied, setCopied] = useState(false)
+  const timer = useRef(null)
   const dot = loading ? 'bg-amber-400' : online ? 'bg-emerald-500' : 'bg-red-500'
-  const label = loading ? 'Conectando…' : online ? `${players}/${max}` : 'Offline'
+  const label = loading ? '…' : online ? `${players}/${max}` : 'Offline'
+
+  const onCopy = async () => {
+    if (!(await copyText(SERVER.javaIp))) return
+    setCopied(true)
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => setCopied(false), 2000)
+  }
 
   return (
-    <a
-      href="#estado"
-      title="Estado del servidor en tiempo real"
-      className="group hidden items-center gap-2 rounded-full border border-amber-200/70 bg-white/80 px-3 py-1.5 text-sm font-semibold text-stone-700 transition hover:border-amber-400 hover:bg-white sm:flex"
-    >
-      <span className="relative flex h-2.5 w-2.5">
-        {online && <span className={`absolute inline-flex h-full w-full animate-ping rounded-full ${dot} opacity-60`} />}
-        <span className={`relative inline-flex h-2.5 w-2.5 rounded-full ${dot}`} />
-      </span>
-      <Users size={14} className="text-amber-600" />
-      <span className="tabular-nums">{label}</span>
-    </a>
+    <div className="relative">
+      <button
+        onClick={onCopy}
+        title={`Copiar IP (${SERVER.javaIp})`}
+        aria-label={`Jugadores online ${label}. Pulsa para copiar la IP ${SERVER.javaIp}`}
+        className="flex items-center gap-1.5 rounded-full border border-amber-200/70 bg-white/80 px-2.5 py-1.5 text-sm font-semibold text-stone-700 transition hover:border-amber-400 hover:bg-white active:scale-95 sm:gap-2 sm:px-3"
+      >
+        <span className="relative flex h-2.5 w-2.5">
+          {online && <span className={`absolute inline-flex h-full w-full animate-ping rounded-full ${dot} opacity-60`} />}
+          <span className={`relative inline-flex h-2.5 w-2.5 rounded-full ${dot}`} />
+        </span>
+        <Users size={14} className="text-amber-500" />
+        <span className="tabular-nums">{label}</span>
+      </button>
+      <AnimatePresence>
+        {copied && (
+          <motion.div
+            role="status"
+            initial={{ opacity: 0, y: -6, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.9 }}
+            className="absolute left-1/2 top-full z-20 mt-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-stone-900 px-3 py-1.5 text-xs font-bold text-white shadow-lg"
+          >
+            <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rotate-45 bg-stone-900" />
+            ¡IP copiada!
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   )
 }
 
@@ -43,7 +70,7 @@ export default function Navbar({ status }) {
       className="fixed inset-x-0 top-3 z-50 px-3 sm:top-4 sm:px-6"
     >
       <nav
-        className={`mx-auto flex max-w-6xl items-center justify-between rounded-2xl border px-3 py-2 backdrop-blur-md transition-all duration-300 sm:px-4 ${
+        className={`mx-auto flex max-w-7xl items-center justify-between rounded-2xl border px-3 py-2 backdrop-blur-md transition-all duration-300 sm:px-4 ${
           scrolled
             ? 'border-amber-200/80 bg-white/90 shadow-xl shadow-amber-900/10'
             : 'border-amber-200/50 bg-white/70 shadow-lg shadow-amber-900/5'
@@ -51,8 +78,8 @@ export default function Navbar({ status }) {
       >
         <a href="#inicio" className="flex items-center gap-2.5">
           <img src="/logo.webp" alt="Logo de Minearte" className="h-10 w-10 rounded-xl object-contain" />
-          <span className="text-lg font-extrabold tracking-tight text-stone-900">
-            Minearte <span className="gold-text">Survival</span>
+          <span className="whitespace-nowrap text-base font-extrabold tracking-tight text-stone-900 sm:text-lg">
+            Minearte <span className="gold-text hidden sm:inline">Survival</span>
           </span>
         </a>
 
@@ -75,7 +102,7 @@ export default function Navbar({ status }) {
             href={SERVER.discord}
             target="_blank"
             rel="noopener noreferrer"
-            className="gold-gradient hidden items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold text-white shadow-lg shadow-amber-500/30 transition hover:-translate-y-0.5 hover:shadow-glow sm:inline-flex"
+            className="gold-gradient hidden items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold text-white shadow-lg shadow-amber-500/30 transition hover:-translate-y-0.5 hover:bg-amber-600 sm:inline-flex"
           >
             <MessageCircle size={16} /> Discord
           </a>
@@ -96,7 +123,7 @@ export default function Navbar({ status }) {
             initial={{ opacity: 0, y: -10, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
-            className="glass-card mx-auto mt-2 max-w-6xl rounded-2xl p-3 lg:hidden"
+            className="glass-card mx-auto mt-2 max-w-7xl rounded-2xl p-3 lg:hidden"
           >
             {NAV_LINKS.map((l) => (
               <a

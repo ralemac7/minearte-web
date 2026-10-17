@@ -1,4 +1,4 @@
-export const SERVER = {
+﻿export const SERVER = {
   name: 'Minearte Survival',
   mode: 'Survival Custom',
   version: '26.3',
@@ -6,13 +6,15 @@ export const SERVER = {
   bedrockIp: 'mc.minearte.net',
   bedrockPort: '19132',
   discord: 'https://discord.minearte.net',
-  store: 'https://tienda.minearte.net',
-  statusApi: 'https://api.mcsrvstat.us/2/mc.minearte.net',
+  // Enlaces opcionales: si se rellenan, aparece el botón correspondiente en la sección de rangos.
+  voteUrl: 'https://www.40servidoresmc.es', // TODO: cambiar por la página de votación de tu servidor en 40servidoresmc
+  twitchUrl: 'https://www.twitch.tv/petecuh', // canal de Twitch
+  // TEMPORAL: apunta a hypixel.net para probar el widget. Cambiar a 'https://api.mcsrvstat.us/2/mc.minearte.net' cuando el servidor esté online.
+  statusApi: 'https://api.mcsrvstat.us/2/hypixel.net',
 }
 
 export const NAV_LINKS = [
   { label: 'Inicio', href: '#inicio' },
-  { label: 'Estado', href: '#estado' },
   { label: 'Características', href: '#caracteristicas' },
   { label: 'Rangos', href: '#rangos' },
   { label: 'FAQ', href: '#faq' },
@@ -41,7 +43,7 @@ export const FAQ = [
   },
   {
     q: '¿Los rangos dan ventajas injustas?',
-    a: 'No. Los rangos de apoyo son comodidades y cosméticos que ayudan a mantener el servidor. Todo lo importante del progreso se consigue jugando.',
+    a: 'No. Los rangos son comodidades y cosméticos. El rango VIP se consigue votando al servidor en 40servidoresmc y el rango Arte suscribiéndote en Twitch. Todo lo importante del progreso se consigue jugando.',
   },
 ]
 
@@ -72,26 +74,22 @@ export const FEATURES = [
   },
 ]
 
+// how: 'vote' (40servidoresmc) | 'twitch' (suscripción)
 export const RANKS = [
   {
     name: 'VIP',
-    color: 'from-lime-500 to-emerald-500',
-    perks: ['Prefijo VIP en chat y tab', 'Kit semanal de recursos', '2 hogares extra', 'Acceso a colores de chat'],
+    how: 'vote',
+    howTitle: 'Se consigue votando',
+    howText: 'Vota al servidor en 40servidoresmc y consigue el rango VIP.',
+    perks: ['Prefijo VIP en el chat y el tab', 'Kit de recursos de VIP', 'Hogares extra', 'Colores de chat'],
   },
   {
-    name: 'VIP+',
-    color: 'from-sky-500 to-blue-500',
-    perks: ['Todo lo de VIP', 'Kit diario de comida', '4 hogares extra', 'Partículas cosméticas', 'Canal VIP en Discord'],
-  },
-  {
-    name: 'MVP',
-    color: 'from-amber-500 to-orange-500',
+    name: 'Arte',
+    how: 'twitch',
+    howTitle: 'Se consigue suscribiéndote en Twitch',
+    howText: 'Suscríbete al canal de Twitch y consigue el rango Arte.',
     featured: true,
-    perks: ['Todo lo de VIP+', 'Reino ampliado', '6 hogares extra', 'Mascotas y sombreros cosméticos', 'Acceso anticipado a eventos'],
-  },
-  {
-    name: 'Legend',
-    color: 'from-fuchsia-500 to-purple-600',
-    perks: ['Todo lo de MVP', 'Prefijo animado exclusivo', 'Hogares ilimitados', 'Cosméticos únicos Legend', 'Voz en las encuestas de novedades'],
+    perks: ['Prefijo Arte exclusivo en el chat y el tab', 'Cosméticos exclusivos', 'Hogares extra', 'Apoyas directamente al canal'],
   },
 ]
+

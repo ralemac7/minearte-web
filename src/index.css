@@ -1,4 +1,4 @@
-@tailwind base;
+﻿@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
@@ -17,15 +17,24 @@
   }
 }
 
+@keyframes drift {
+  from {
+    transform: translateX(-30vw);
+  }
+  to {
+    transform: translateX(130vw);
+  }
+}
+
 @layer components {
   .glass-card {
     @apply border border-amber-200/60 bg-white/85 shadow-xl shadow-amber-900/5 backdrop-blur-md;
   }
   .gold-gradient {
-    @apply bg-gradient-to-r from-amber-500 via-amber-600 to-orange-500;
+    @apply bg-amber-500;
   }
   .gold-text {
-    @apply bg-gradient-to-r from-amber-500 via-amber-600 to-orange-500 bg-clip-text text-transparent;
+    @apply text-amber-500;
   }
   .badge {
     @apply inline-flex items-center gap-2 rounded-full border border-amber-300/70 bg-amber-100/70 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-amber-800;
@@ -37,3 +46,4 @@
     scroll-behavior: auto;
   }
 }
+

@@ -1,0 +1,31 @@
+﻿import { useState } from 'react'
+
+// Captura del mundo: public/hero-bg.jpg
+const HERO_IMAGE = '/hero-bg.jpg'
+
+export default function HeroBackground() {
+  const [loaded, setLoaded] = useState(false)
+
+  return (
+    // el color de base evita destellos mientras carga la imagen
+    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-[#8a7a5c]">
+      <img
+        src={HERO_IMAGE}
+        alt=""
+        fetchpriority="high"
+        decoding="async"
+        onLoad={() => setLoaded(true)}
+        ref={(el) => {
+          if (el?.complete && el.naturalWidth > 0) setLoaded(true)
+        }}
+        className={`absolute inset-0 h-full w-full object-cover object-bottom transition-opacity duration-500 ${
+          loaded ? 'opacity-60' : 'opacity-0'
+        }`}
+      />
+      {/* oscurecido suave arriba para que el texto blanco se lea sobre la imagen */}
+      <div className="absolute inset-x-0 top-0 h-3/5 bg-gradient-to-b from-black/50 via-black/20 to-transparent" />
+      {/* degradado inferior que se funde con el blanco de la sección siguiente (stone-50) */}
+      <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-stone-50 via-stone-50/60 to-transparent" />
+    </div>
+  )
+}
