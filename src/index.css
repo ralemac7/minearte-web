@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-stone-50 font-sans text-stone-800 antialiased;
+  }
+  section[id] {
+    scroll-margin-top: 6rem;
+  }
+  ::selection {
+    @apply bg-amber-300/70 text-stone-900;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply border border-amber-200/60 bg-white/85 shadow-xl shadow-amber-900/5 backdrop-blur-md;
+  }
+  .gold-gradient {
+    @apply bg-gradient-to-r from-amber-500 via-amber-600 to-orange-500;
+  }
+  .gold-text {
+    @apply bg-gradient-to-r from-amber-500 via-amber-600 to-orange-500 bg-clip-text text-transparent;
+  }
+  .badge {
+    @apply inline-flex items-center gap-2 rounded-full border border-amber-300/70 bg-amber-100/70 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-amber-800;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
