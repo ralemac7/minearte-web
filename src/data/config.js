@@ -9,15 +9,16 @@ export const SERVER = {
   // Enlaces opcionales: si se rellenan, aparece el botón correspondiente en la sección de rangos.
   voteUrl: 'https://www.40servidoresmc.es/minearte-survival/votar',
   twitchUrl: 'https://www.twitch.tv/petecuh', // canal de Twitch
-  shopUrl: 'https://minearte.net/tienda',
+  shopUrl: '/tienda/',
+  email: 'contacto.minearte@gmail.com',
   statusApi: 'https://api.mcsrvstat.us/2/mc.minearte.net',
 }
 
 export const NAV_LINKS = [
-  { label: 'Inicio', href: '#inicio' },
-  { label: 'Características', href: '#caracteristicas' },
-  { label: 'Rangos', href: '#rangos' },
-  { label: 'FAQ', href: '#faq' },
+  { label: 'Inicio', href: '/#inicio' },
+  { label: 'Características', href: '/#caracteristicas' },
+  { label: 'Rangos', href: '/#rangos' },
+  { label: 'FAQ', href: '/#faq' },
   { label: 'Tienda', href: SERVER.shopUrl },
 ]
 

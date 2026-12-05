@@ -56,6 +56,11 @@ export default function Footer() {
       </div>
 
       <div className="mx-auto mt-10 max-w-7xl border-t border-carbon-700 pt-6 text-center text-xs text-humo-400">
+        <p className="mb-2">
+          <a href="/legal/" className="underline underline-offset-4 hover:text-naranja-300">
+            Legal e info
+          </a>
+        </p>
         <p>© {new Date().getFullYear()} Minearte Survival. Todos los derechos reservados.</p>
         <p className="mt-1">
           No es un producto oficial de Minecraft ni está asociado o aprobado por Mojang o Microsoft.

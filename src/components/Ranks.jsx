@@ -48,7 +48,7 @@ export default function Ranks() {
                     {url && (
                       <a
                         href={url}
-                        target="_blank"
+                        target={url.startsWith('/') ? undefined : '_blank'}
                         rel="noopener noreferrer"
                         className={`${r.how === 'shop' ? 'btn-principal' : 'btn-secundario'} flex-1 !px-2 text-center`}
                       >
