@@ -26,6 +26,7 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
+          VITE_SITE_MAINTENANCE: ${{ vars.VITE_SITE_MAINTENANCE || 'false' }}
           VITE_SHOP_MAINTENANCE: ${{ vars.VITE_SHOP_MAINTENANCE || 'false' }}
           VITE_TEBEX_PUBLIC_TOKEN: ${{ vars.VITE_TEBEX_PUBLIC_TOKEN }}
           VITE_TEBEX_BEDROCK_PREFIX: ${{ vars.VITE_TEBEX_BEDROCK_PREFIX || '.' }}
