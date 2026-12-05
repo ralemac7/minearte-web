@@ -16,7 +16,7 @@
     @apply font-display font-black tracking-tight;
   }
   section[id] {
-    scroll-margin-top: 60px; /* alto del navbar: no asoma la sección anterior */
+    scroll-margin-top: -16px; /* salta parte del relleno superior: se ve la sección completa bajo el navbar */
   }
   ::selection {
     @apply bg-naranja-400 text-carbon-950;
