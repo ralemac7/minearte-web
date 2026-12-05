@@ -12,7 +12,7 @@ export default function App() {
   const status = useServerStatus()
 
   return (
-    <div className="min-h-screen bg-stone-950">
+    <div className="min-h-screen bg-carbon-950">
       <Navbar status={status} />
       <main>
         <Hero />

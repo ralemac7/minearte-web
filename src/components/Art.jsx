@@ -2,10 +2,6 @@
   DIAMOND,
   EMERALD,
   GOLD,
-  SWORD,
-  PICKAXE,
-  APPLE,
-  TORCH,
   HEART,
   IsoBlock,
 } from './PixelSprite'
@@ -42,65 +38,9 @@ export function PlayerHead({ skin = 'a', size = 6, className = '' }) {
   )
 }
 
-/** Composiciones de iconos para rellenar tarjetas */
+/** Composiciones pixel-art de cada rango */
 function Spr({ s, size = 5, className = '' }) {
   return <PixelSprite {...s} size={size} className={className} />
-}
-
-const SCENES = {
-  economia: (
-    <>
-      <IsoBlock kind="gold" size={72} />
-      <div className="flex flex-col items-center gap-1">
-        <Spr s={EMERALD} size={5} />
-        <Spr s={GOLD} size={5} />
-      </div>
-      <Spr s={DIAMOND} size={4} className="hidden sm:block" />
-    </>
-  ),
-  reinos: (
-    <>
-      <IsoBlock kind="grass" size={72} />
-      <IsoBlock kind="stone" size={56} className="-ml-4 mt-6" />
-      <Spr s={TORCH} size={7} className="hidden sm:block" />
-    </>
-  ),
-  mazmorras: (
-    <>
-      <Spr s={SWORD} size={5} />
-      <IsoBlock kind="diamond" size={56} />
-      <Spr s={PICKAXE} size={5} />
-    </>
-  ),
-  eventos: (
-    <>
-      <Spr s={APPLE} size={5} />
-      <Spr s={HEART} size={6} />
-      <Spr s={DIAMOND} size={5} />
-      <Spr s={GOLD} size={5} className="hidden xl:block" />
-    </>
-  ),
-}
-
-export function Scene({ name, accent = '#f5a623', className = '' }) {
-  return (
-    <div
-      aria-hidden
-      className={`relative flex items-center justify-center gap-2 overflow-hidden ${className}`}
-      style={{ background: `linear-gradient(135deg, ${accent}26, ${accent}0d 60%, transparent)` }}
-    >
-      <div
-        className="absolute inset-0 opacity-60"
-        style={{
-          backgroundImage: `radial-gradient(${accent}33 2px, transparent 2px)`,
-          backgroundSize: '16px 16px',
-        }}
-      />
-      <div className="relative flex items-center justify-center gap-3 drop-shadow-[0_8px_6px_rgba(60,40,10,0.22)]">
-        {SCENES[name]}
-      </div>
-    </div>
-  )
 }
 
 export function RankArt({ name }) {

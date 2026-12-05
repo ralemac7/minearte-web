@@ -1,70 +1,48 @@
-﻿import { motion } from 'framer-motion'
-import { Coins, ShieldCheck, Swords, CalendarDays } from 'lucide-react'
 import { FEATURES } from '../data/config'
-import { Scene } from './Art'
 
-const ICONS = { Coins, ShieldCheck, Swords, CalendarDays }
-const SCENE_BY_ICON = { Coins: 'economia', ShieldCheck: 'reinos', Swords: 'mazmorras', CalendarDays: 'eventos' }
-const ACCENT = { Coins: '#f59e0b', ShieldCheck: '#f59e0b', Swords: '#f59e0b', CalendarDays: '#f59e0b' }
-
-export function SectionTitle({ badge, title, accent, subtitle }) {
+export function SectionTitle({ title, subtitle, className = '' }) {
   return (
-    <div className="mx-auto mb-12 max-w-2xl text-center">
-      <span className="badge">{badge}</span>
-      <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-stone-50 sm:text-4xl">
-        {title} <span className="gold-text">{accent}</span>
-      </h2>
-      {subtitle && <p className="mt-3 text-stone-300">{subtitle}</p>}
+    <div className={`mb-10 max-w-2xl ${className}`}>
+      <h2 className="text-3xl leading-tight text-humo-50 sm:text-5xl">{title}</h2>
+      {subtitle && <p className="mt-3 text-lg text-humo-300">{subtitle}</p>}
     </div>
   )
 }
 
+// Una sola modalidad: una captura grande con sus características debajo
 export default function Features() {
   return (
-    <section id="caracteristicas" className="px-4 py-20 sm:px-6">
+    <section id="caracteristicas" className="px-4 py-24 sm:px-6">
       <div className="mx-auto max-w-7xl">
         <SectionTitle
-          badge="Survival Custom"
-          title="Un survival que se siente"
-          accent="diferente"
+          title="Un survival que se siente diferente"
           subtitle="Mecánicas pensadas para que tu progreso importe y tu mundo esté siempre a salvo."
         />
 
-        <div className="grid gap-6 lg:grid-cols-2">
-          {FEATURES.map((f, i) => {
-            const Icon = ICONS[f.icon]
-            const accent = ACCENT[f.icon]
-            return (
-              <motion.article
-                key={f.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ delay: (i % 2) * 0.08 }}
-                whileHover={{ y: -6 }}
-                className="glass-card group flex flex-col overflow-hidden rounded-3xl transition-shadow hover:border-amber-400 hover:shadow-2xl sm:flex-row"
-              >
-                <Scene
-                  name={SCENE_BY_ICON[f.icon]}
-                  accent={accent}
-                  className="h-36 shrink-0 sm:h-auto sm:w-48 md:w-56"
-                />
-                <div className="p-6 sm:p-7">
-                  <div className="flex items-center gap-3">
-                    <div className="gold-gradient flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white shadow-lg transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
-                      <Icon size={22} />
-                    </div>
-                    <span className="badge !py-1 !text-[10px]">{f.tag}</span>
-                  </div>
-                  <h3 className="mt-3 text-xl font-extrabold text-stone-50">{f.title}</h3>
-                  <p className="mt-2 leading-relaxed text-stone-300">{f.text}</p>
-                </div>
-              </motion.article>
-            )
-          })}
+        <div className="border-b-4 border-black bg-carbon-800">
+          <div className="relative h-72 sm:h-96">
+            <img
+              src="/hero-bg.jpg"
+              alt="Aldea del mundo de Minecraft"
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-carbon-800 via-carbon-800/20 to-transparent" />
+            <h3 className="absolute bottom-4 left-5 text-4xl uppercase text-humo-50 sm:left-8 sm:text-6xl">
+              Survival <span className="text-naranja-400">Custom</span>
+            </h3>
+          </div>
+
+          <dl className="grid gap-x-8 gap-y-8 p-5 sm:grid-cols-2 sm:p-8 lg:grid-cols-4">
+            {FEATURES.map((f) => (
+              <div key={f.title} className="border-t-4 border-naranja-400 pt-4">
+                <dt className="font-display text-xl font-black text-humo-50">{f.title}</dt>
+                <dd className="mt-2 leading-relaxed text-humo-300">{f.text}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>
   )
 }
-

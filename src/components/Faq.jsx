@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ChevronDown } from 'lucide-react'
 import DiscordIcon from './DiscordIcon'
 import { FAQ, SERVER } from '../data/config'
 import { SectionTitle } from './Features'
@@ -11,71 +10,55 @@ export default function Faq() {
   const [openIndex, setOpenIndex] = useState(0)
 
   return (
-    <section id="faq" className="px-4 py-20 sm:px-6">
-      <div className="mx-auto max-w-7xl">
-        <SectionTitle badge="Ayuda" title="Preguntas" accent="frecuentes" />
-
-        <div className="grid items-start gap-8 lg:grid-cols-3">
-          <div className="space-y-3 lg:col-span-2">
-            {FAQ.map((item, i) => {
-              const open = openIndex === i
-              return (
-                <div
-                  key={item.q}
-                  className={`glass-card overflow-hidden rounded-2xl transition-colors ${open ? '!border-amber-400' : ''}`}
-                >
-                  <button
-                    onClick={() => setOpenIndex(open ? -1 : i)}
-                    aria-expanded={open}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
-                  >
-                    <span className="font-bold text-stone-50">{item.q}</span>
-                    <motion.span animate={{ rotate: open ? 180 : 0 }} className="shrink-0 text-amber-500">
-                      <ChevronDown size={20} />
-                    </motion.span>
-                  </button>
-                  <AnimatePresence initial={false}>
-                    {open && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25 }}
-                      >
-                        <p className="px-5 pb-5 leading-relaxed text-stone-300">{item.a}</p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              )
-            })}
+    <section id="faq" className="px-4 py-24 sm:px-6">
+      <div className="mx-auto grid max-w-7xl items-start gap-12 lg:grid-cols-[1fr_2fr]">
+        <div className="lg:sticky lg:top-28">
+          <SectionTitle title="Preguntas frecuentes" className="!mb-8" />
+          <div className="flex items-end gap-3">
+            <PlayerHead skin="b" size={6} />
+            <PixelSprite {...TORCH} size={9} />
+            <PlayerHead skin="c" size={7} />
           </div>
+          <h3 className="mt-5 text-xl text-humo-50">¿Te queda alguna duda?</h3>
+          <p className="mt-2 text-humo-300">Nuestro equipo y la comunidad te ayudan en el Discord, a cualquier hora.</p>
+          <a href={SERVER.discord} target="_blank" rel="noopener noreferrer" className="btn-secundario mt-5">
+            <DiscordIcon size={18} /> Preguntar en Discord
+          </a>
+        </div>
 
-          <aside className="glass-card relative overflow-hidden rounded-3xl p-6 text-center lg:sticky lg:top-28">
-            <div className="absolute inset-0 bg-gradient-to-br from-amber-500/10 via-transparent to-transparent" />
-            <div className="relative">
-              <div className="flex items-end justify-center gap-3 drop-shadow-[0_8px_6px_rgba(60,40,10,0.22)]">
-                <PlayerHead skin="b" size={6} />
-                <PixelSprite {...TORCH} size={9} />
-                <PlayerHead skin="c" size={7} />
+        <div className="divide-y divide-carbon-700 border-y border-carbon-700">
+          {FAQ.map((item, i) => {
+            const open = openIndex === i
+            return (
+              <div key={item.q}>
+                <button
+                  onClick={() => setOpenIndex(open ? -1 : i)}
+                  aria-expanded={open}
+                  className="flex w-full items-center justify-between gap-4 py-5 text-left"
+                >
+                  <span className="text-lg font-bold text-humo-50">{item.q}</span>
+                  <span aria-hidden className="shrink-0 font-mono text-2xl text-naranja-400">
+                    {open ? '−' : '+'}
+                  </span>
+                </button>
+                <AnimatePresence initial={false}>
+                  {open && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.2 }}
+                      className="overflow-hidden"
+                    >
+                      <p className="max-w-2xl pb-6 leading-relaxed text-humo-300">{item.a}</p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
-              <h3 className="mt-5 text-xl font-extrabold text-stone-50">¿Te queda alguna duda?</h3>
-              <p className="mt-2 text-sm text-stone-300">
-                Nuestro equipo y la comunidad te ayudan en el Discord, a cualquier hora.
-              </p>
-              <a
-                href={SERVER.discord}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="gold-gradient mt-5 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-bold text-white shadow-lg transition hover:-translate-y-0.5"
-              >
-                <DiscordIcon size={18} /> Preguntar en Discord
-              </a>
-            </div>
-          </aside>
+            )
+          })}
         </div>
       </div>
     </section>
   )
 }
-

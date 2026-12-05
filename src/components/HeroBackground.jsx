@@ -8,7 +8,7 @@ export default function HeroBackground() {
 
   return (
     // el color de base evita destellos mientras carga la imagen
-    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-[#8a7a5c]">
+    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-carbon-900">
       <img
         src={HERO_IMAGE}
         alt=""
@@ -24,8 +24,8 @@ export default function HeroBackground() {
       />
       {/* oscurecido suave arriba para que el texto blanco se lea sobre la imagen */}
       <div className="absolute inset-x-0 top-0 h-3/5 bg-gradient-to-b from-black/50 via-black/20 to-transparent" />
-      {/* degradado inferior que se funde con el fondo oscuro de la sección siguiente (stone-950) */}
-      <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-stone-950 via-stone-950/60 to-transparent" />
+      {/* degradado inferior que se funde con el fondo oscuro de la sección siguiente (carbon-950) */}
+      <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-carbon-950 via-carbon-950/60 to-transparent" />
     </div>
   )
 }

@@ -44,7 +44,7 @@ export const FAQ = [
   },
   {
     q: '¿Los rangos dan ventajas injustas?',
-    a: 'No. Los rangos son comodidades y cosméticos. El rango VIP se consigue votando al servidor en 40servidoresmc, el rango Arte suscribiéndote en Twitch y el rango Arte+ en la tienda. Todo lo importante del progreso se consigue jugando.',
+    a: 'No. Los rangos son comodidades y cosméticos. El rango VIP se consigue votando al servidor en 40servidoresmc, el rango Arte en la tienda o suscribiéndote en Twitch, y el rango Arte+ en la tienda. Todo lo importante del progreso se consigue jugando.',
   },
 ]
 
@@ -86,9 +86,10 @@ export const RANKS = [
   },
   {
     name: 'Arte',
-    how: 'twitch',
-    howTitle: 'Se consigue suscribiéndote en Twitch',
-    howText: 'Suscríbete al canal de Twitch y consigue el rango Arte.',
+    how: 'shop',
+    also: 'twitch',
+    howTitle: 'En la tienda o con tu suscripción',
+    howText: 'Cómpralo en la tienda o consíguelo suscribiéndote al canal de Twitch.',
     perks: ['Prefijo Arte exclusivo en el chat y el tab', 'Cosméticos exclusivos', 'Hogares extra', 'Apoyas directamente al canal'],
   },
   {

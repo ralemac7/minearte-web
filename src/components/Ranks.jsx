@@ -1,75 +1,43 @@
-﻿import { motion } from 'framer-motion'
-import { Check, ThumbsUp, Twitch, ShoppingBag, ExternalLink } from 'lucide-react'
 import { RANKS, SERVER } from '../data/config'
 import { SectionTitle } from './Features'
 import { RankArt } from './Art'
 
-const TINT = { VIP: '#f59e0b', Arte: '#f59e0b', 'Arte+': '#f59e0b' }
 const HOW = {
-  vote: { icon: ThumbsUp, url: () => SERVER.voteUrl, cta: 'Votar en 40servidoresmc', chip: 'bg-amber-500/15 text-amber-300' },
-  twitch: { icon: Twitch, url: () => SERVER.twitchUrl, cta: 'Suscribirme en Twitch', chip: 'bg-amber-500/15 text-amber-300' },
-  shop: { icon: ShoppingBag, url: () => SERVER.shopUrl, cta: 'Ir a la tienda', chip: 'bg-amber-500/15 text-amber-300' },
+  vote: { url: () => SERVER.voteUrl, cta: 'Votar en 40servidoresmc' },
+  twitch: { url: () => SERVER.twitchUrl, cta: 'Suscribirme en Twitch' },
+  shop: { url: () => SERVER.shopUrl, cta: 'Ir a la tienda' },
 }
 
 export default function Ranks() {
   return (
-    <section id="rangos" className="px-4 py-20 sm:px-6">
+    <section id="rangos" className="bg-carbon-900 px-4 py-24 sm:px-6">
       <div className="mx-auto max-w-7xl">
-        <SectionTitle
-          badge="Rangos"
-          title="Consigue tu"
-          accent="rango"
-          subtitle="Vota, suscríbete en Twitch o pásate por la tienda."
-        />
+        <SectionTitle title="Consigue tu rango" subtitle="Vota, suscríbete en Twitch o pásate por la tienda." />
 
         <div className="grid gap-6 lg:grid-cols-3">
-          {RANKS.map((r, i) => {
+          {RANKS.map((r) => {
             const how = HOW[r.how]
-            const HowIcon = how.icon
             const url = how.url()
+            const also = r.also && HOW[r.also]
             return (
-              <motion.article
+              <article
                 key={r.name}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ delay: i * 0.1 }}
-                whileHover={{ y: -6 }}
-                className={`glass-card relative flex flex-col overflow-hidden rounded-3xl transition-shadow hover:shadow-2xl sm:flex-row lg:flex-col ${
-                  r.featured ? 'border-2 !border-amber-400' : ''
-                }`}
+                className={`flex flex-col border-b-4 bg-carbon-800 ${r.featured ? 'border-naranja-400' : 'border-black'}`}
               >
-                <div
-                  className="relative flex h-36 shrink-0 items-center justify-center sm:h-auto sm:w-52 lg:h-36 lg:w-full"
-                  style={{ background: `linear-gradient(135deg, ${TINT[r.name]}33, ${TINT[r.name]}0d)` }}
-                >
-                  <div
-                    className="absolute inset-0 opacity-60"
-                    style={{
-                      backgroundImage: `radial-gradient(${TINT[r.name]}33 2px, transparent 2px)`,
-                      backgroundSize: '16px 16px',
-                    }}
-                  />
-                  <div className="relative drop-shadow-[0_8px_6px_rgba(60,40,10,0.25)]">
+                <div className="flex h-36 items-center justify-center bg-carbon-700">
+                  <div className="scale-125">
                     <RankArt name={r.name} />
                   </div>
                 </div>
 
-                <div className="flex flex-1 flex-col p-6 sm:p-7">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <h3 className="text-3xl font-extrabold text-stone-50">{r.name}</h3>
-                    <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${how.chip}`}>
-                      <HowIcon size={13} /> {r.howTitle}
-                    </span>
-                  </div>
-                  <p className="mt-2 text-stone-300">{r.howText}</p>
+                <div className="flex flex-1 flex-col p-6">
+                  <h3 className={`text-4xl ${r.featured ? 'text-naranja-400' : 'text-humo-50'}`}>{r.name}</h3>
+                  <p className="mt-3 font-bold text-humo-50">{r.howTitle}</p>
+                  <p className="mt-1 text-humo-300">{r.howText}</p>
 
-                  <ul className="my-4 grid flex-1 content-start gap-2 sm:grid-cols-2 lg:grid-cols-1">
+                  <ul className="my-5 flex-1 list-[square] space-y-1 pl-5 text-humo-300 marker:text-naranja-400">
                     {r.perks.map((p) => (
-                      <li key={p} className="flex items-start gap-2 text-sm text-stone-300">
-                        <Check size={16} className="mt-0.5 shrink-0 text-amber-500" />
-                        {p}
-                      </li>
+                      <li key={p}>{p}</li>
                     ))}
                   </ul>
 
@@ -78,17 +46,18 @@ export default function Ranks() {
                       href={url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`inline-flex w-fit items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold transition ${
-                        r.featured
-                          ? 'gold-gradient text-white shadow-lg'
-                          : 'border border-amber-500/40 bg-stone-800 text-amber-300 hover:bg-stone-800'
-                      }`}
+                      className={r.featured ? 'btn-principal' : 'btn-secundario'}
                     >
-                      <ExternalLink size={16} /> {how.cta}
+                      {how.cta}
+                    </a>
+                  )}
+                  {also && (
+                    <a href={also.url()} target="_blank" rel="noopener noreferrer" className="btn-secundario mt-3">
+                      {also.cta}
                     </a>
                   )}
                 </div>
-              </motion.article>
+              </article>
             )
           })}
         </div>
@@ -96,4 +65,3 @@ export default function Ranks() {
     </section>
   )
 }
-

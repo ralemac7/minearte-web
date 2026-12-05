@@ -1,4 +1,4 @@
-﻿@tailwind base;
+@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
@@ -7,37 +7,32 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-stone-950 font-sans text-stone-100 antialiased;
+    @apply bg-carbon-950 font-sans text-humo-200 antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-black tracking-tight;
   }
   section[id] {
     scroll-margin-top: 6rem;
   }
   ::selection {
-    @apply bg-amber-300/70 text-stone-50;
-  }
-}
-
-@keyframes drift {
-  from {
-    transform: translateX(-30vw);
-  }
-  to {
-    transform: translateX(130vw);
+    @apply bg-naranja-400 text-carbon-950;
   }
 }
 
 @layer components {
-  .glass-card {
-    @apply border border-stone-700/60 bg-stone-900/85 shadow-xl shadow-black/40 backdrop-blur-md;
+  /* botones de bloque: borde inferior grueso que se hunde al pulsar */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-control border-b-4 px-5 py-3 font-bold transition-[background-color,transform,border-width] active:translate-y-0.5 active:border-b-2;
   }
-  .gold-gradient {
-    @apply bg-amber-500;
+  .btn-principal {
+    @apply btn border-naranja-600 bg-naranja-400 text-carbon-950 hover:bg-naranja-300;
   }
-  .gold-text {
-    @apply text-amber-500;
-  }
-  .badge {
-    @apply inline-flex items-center gap-2 rounded-full border border-amber-500/40 bg-amber-500/15 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-amber-300;
+  .btn-secundario {
+    @apply btn border-black bg-carbon-700 text-humo-50 hover:text-naranja-300;
   }
 }
 
@@ -46,4 +41,3 @@
     scroll-behavior: auto;
   }
 }
-

@@ -4,24 +4,20 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['Urbanist', 'Arial', 'sans-serif'],
+        sans: ['Urbanist', 'Arial', 'sans-serif'],
       },
-      boxShadow: {
-        glow: '0 10px 40px -8px rgba(245, 158, 11, 0.55)',
+      // Carbón neutro y el naranja Minearte
+      colors: {
+        carbon: { 950: '#0e0f11', 900: '#15171a', 800: '#1d2024', 700: '#2b2f35' },
+        humo: { 50: '#f7f8fa', 100: '#eceef1', 200: '#dfe2e6', 300: '#ced2d8', 400: '#b6bbc3' },
+        naranja: { 300: '#ff9533', 400: '#FF7A00', 500: '#e56d00', 600: '#a84f00' },
+        palma: '#8fbf6a',
+        lava: '#e0785a',
       },
-      keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-12px)' },
-        },
-        shimmer: {
-          '0%': { backgroundPosition: '-200% 0' },
-          '100%': { backgroundPosition: '200% 0' },
-        },
-      },
-      animation: {
-        float: 'float 6s ease-in-out infinite',
-        shimmer: 'shimmer 3s linear infinite',
+      // Radios con criterio: bloques rectos, controles apenas suavizados
+      borderRadius: {
+        control: '3px',
       },
     },
   },
