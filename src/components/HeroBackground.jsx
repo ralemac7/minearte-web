@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 
 // Captura del mundo: public/hero-bg.webp
 const HERO_IMAGE = '/hero-bg.webp'
@@ -24,8 +24,8 @@ export default function HeroBackground() {
       />
       {/* oscurecido suave arriba para que el texto blanco se lea sobre la imagen */}
       <div className="absolute inset-x-0 top-0 h-3/5 bg-gradient-to-b from-black/50 via-black/20 to-transparent" />
-      {/* degradado inferior que se funde con el blanco de la sección siguiente (stone-50) */}
-      <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-stone-50 via-stone-50/60 to-transparent" />
+      {/* degradado inferior que se funde con el fondo oscuro de la sección siguiente (stone-950) */}
+      <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-stone-950 via-stone-950/60 to-transparent" />
     </div>
   )
 }

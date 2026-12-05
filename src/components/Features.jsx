@@ -11,10 +11,10 @@ export function SectionTitle({ badge, title, accent, subtitle }) {
   return (
     <div className="mx-auto mb-12 max-w-2xl text-center">
       <span className="badge">{badge}</span>
-      <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-stone-900 sm:text-4xl">
+      <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-stone-50 sm:text-4xl">
         {title} <span className="gold-text">{accent}</span>
       </h2>
-      {subtitle && <p className="mt-3 text-stone-600">{subtitle}</p>}
+      {subtitle && <p className="mt-3 text-stone-300">{subtitle}</p>}
     </div>
   )
 }
@@ -42,7 +42,7 @@ export default function Features() {
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ delay: (i % 2) * 0.08 }}
                 whileHover={{ y: -6 }}
-                className="glass-card group flex flex-col overflow-hidden rounded-3xl transition-shadow hover:border-amber-400 hover:shadow-2xl hover:shadow-amber-500/20 sm:flex-row"
+                className="glass-card group flex flex-col overflow-hidden rounded-3xl transition-shadow hover:border-amber-400 hover:shadow-2xl sm:flex-row"
               >
                 <Scene
                   name={SCENE_BY_ICON[f.icon]}
@@ -51,13 +51,13 @@ export default function Features() {
                 />
                 <div className="p-6 sm:p-7">
                   <div className="flex items-center gap-3">
-                    <div className="gold-gradient flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white shadow-lg shadow-amber-500/30 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
+                    <div className="gold-gradient flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white shadow-lg transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
                       <Icon size={22} />
                     </div>
                     <span className="badge !py-1 !text-[10px]">{f.tag}</span>
                   </div>
-                  <h3 className="mt-3 text-xl font-extrabold text-stone-900">{f.title}</h3>
-                  <p className="mt-2 leading-relaxed text-stone-600">{f.text}</p>
+                  <h3 className="mt-3 text-xl font-extrabold text-stone-50">{f.title}</h3>
+                  <p className="mt-2 leading-relaxed text-stone-300">{f.text}</p>
                 </div>
               </motion.article>
             )

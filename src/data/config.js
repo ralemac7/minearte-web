@@ -1,4 +1,4 @@
-﻿export const SERVER = {
+export const SERVER = {
   name: 'Minearte Survival',
   mode: 'Survival Custom',
   version: '26.3',
@@ -7,8 +7,9 @@
   bedrockPort: '19132',
   discord: 'https://discord.minearte.net',
   // Enlaces opcionales: si se rellenan, aparece el botón correspondiente en la sección de rangos.
-  voteUrl: 'https://www.40servidoresmc.es', // TODO: cambiar por la página de votación de tu servidor en 40servidoresmc
+  voteUrl: 'https://www.40servidoresmc.es/minearte-survival/votar',
   twitchUrl: 'https://www.twitch.tv/petecuh', // canal de Twitch
+  shopUrl: 'https://minearte.net/tienda',
   statusApi: 'https://api.mcsrvstat.us/2/mc.minearte.net',
 }
 
@@ -17,6 +18,7 @@ export const NAV_LINKS = [
   { label: 'Características', href: '#caracteristicas' },
   { label: 'Rangos', href: '#rangos' },
   { label: 'FAQ', href: '#faq' },
+  { label: 'Tienda', href: SERVER.shopUrl },
 ]
 
 export const FAQ = [
@@ -42,7 +44,7 @@ export const FAQ = [
   },
   {
     q: '¿Los rangos dan ventajas injustas?',
-    a: 'No. Los rangos son comodidades y cosméticos. El rango VIP se consigue votando al servidor en 40servidoresmc y el rango Arte suscribiéndote en Twitch. Todo lo importante del progreso se consigue jugando.',
+    a: 'No. Los rangos son comodidades y cosméticos. El rango VIP se consigue votando al servidor en 40servidoresmc, el rango Arte suscribiéndote en Twitch y el rango Arte+ en la tienda. Todo lo importante del progreso se consigue jugando.',
   },
 ]
 
@@ -73,7 +75,7 @@ export const FEATURES = [
   },
 ]
 
-// how: 'vote' (40servidoresmc) | 'twitch' (suscripción)
+// how: 'vote' (40servidoresmc) | 'twitch' (suscripción) | 'shop' (tienda)
 export const RANKS = [
   {
     name: 'VIP',
@@ -87,8 +89,15 @@ export const RANKS = [
     how: 'twitch',
     howTitle: 'Se consigue suscribiéndote en Twitch',
     howText: 'Suscríbete al canal de Twitch y consigue el rango Arte.',
-    featured: true,
     perks: ['Prefijo Arte exclusivo en el chat y el tab', 'Cosméticos exclusivos', 'Hogares extra', 'Apoyas directamente al canal'],
+  },
+  {
+    name: 'Arte+',
+    how: 'shop',
+    howTitle: 'Disponible en la tienda',
+    howText: 'Consigue el rango Arte+ en la tienda del servidor.',
+    featured: true,
+    perks: ['Todas las ventajas de Arte', 'Prefijo Arte+ en el chat y el tab', 'Más cosméticos', 'Más hogares'],
   },
 ]
 

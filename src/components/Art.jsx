@@ -115,6 +115,13 @@ export function RankArt({ name }) {
         <Spr s={DIAMOND} size={5} />
       </div>
     ),
+    'Arte+': (
+      <div className="flex items-end gap-2">
+        <Spr s={DIAMOND} size={5} />
+        <IsoBlock kind="gold" size={64} />
+        <Spr s={EMERALD} size={5} />
+      </div>
+    ),
     Legend: (
       <div className="flex items-end gap-1">
         <Spr s={HEART} size={5} />

@@ -1,13 +1,14 @@
 ﻿import { motion } from 'framer-motion'
-import { Check, ThumbsUp, Twitch, ExternalLink } from 'lucide-react'
+import { Check, ThumbsUp, Twitch, ShoppingBag, ExternalLink } from 'lucide-react'
 import { RANKS, SERVER } from '../data/config'
 import { SectionTitle } from './Features'
 import { RankArt } from './Art'
 
-const TINT = { VIP: '#f59e0b', Arte: '#f59e0b' }
+const TINT = { VIP: '#f59e0b', Arte: '#f59e0b', 'Arte+': '#f59e0b' }
 const HOW = {
-  vote: { icon: ThumbsUp, url: () => SERVER.voteUrl, cta: 'Votar en 40servidoresmc', chip: 'bg-amber-100 text-amber-800' },
-  twitch: { icon: Twitch, url: () => SERVER.twitchUrl, cta: 'Suscribirme en Twitch', chip: 'bg-amber-100 text-amber-800' },
+  vote: { icon: ThumbsUp, url: () => SERVER.voteUrl, cta: 'Votar en 40servidoresmc', chip: 'bg-amber-500/15 text-amber-300' },
+  twitch: { icon: Twitch, url: () => SERVER.twitchUrl, cta: 'Suscribirme en Twitch', chip: 'bg-amber-500/15 text-amber-300' },
+  shop: { icon: ShoppingBag, url: () => SERVER.shopUrl, cta: 'Ir a la tienda', chip: 'bg-amber-500/15 text-amber-300' },
 }
 
 export default function Ranks() {
@@ -18,10 +19,10 @@ export default function Ranks() {
           badge="Rangos"
           title="Consigue tu"
           accent="rango"
-          subtitle="Los rangos se consiguen apoyando al servidor desde fuera del juego: votando o suscribiéndote en Twitch."
+          subtitle="Vota, suscríbete en Twitch o pásate por la tienda."
         />
 
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid gap-6 lg:grid-cols-3">
           {RANKS.map((r, i) => {
             const how = HOW[r.how]
             const HowIcon = how.icon
@@ -34,12 +35,12 @@ export default function Ranks() {
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ delay: i * 0.1 }}
                 whileHover={{ y: -6 }}
-                className={`glass-card relative flex flex-col overflow-hidden rounded-3xl transition-shadow hover:shadow-2xl hover:shadow-amber-500/20 sm:flex-row ${
+                className={`glass-card relative flex flex-col overflow-hidden rounded-3xl transition-shadow hover:shadow-2xl sm:flex-row lg:flex-col ${
                   r.featured ? 'border-2 !border-amber-400' : ''
                 }`}
               >
                 <div
-                  className="relative flex h-36 shrink-0 items-center justify-center sm:h-auto sm:w-52"
+                  className="relative flex h-36 shrink-0 items-center justify-center sm:h-auto sm:w-52 lg:h-36 lg:w-full"
                   style={{ background: `linear-gradient(135deg, ${TINT[r.name]}33, ${TINT[r.name]}0d)` }}
                 >
                   <div
@@ -56,16 +57,16 @@ export default function Ranks() {
 
                 <div className="flex flex-1 flex-col p-6 sm:p-7">
                   <div className="flex flex-wrap items-center gap-3">
-                    <h3 className="text-3xl font-extrabold text-stone-900">{r.name}</h3>
+                    <h3 className="text-3xl font-extrabold text-stone-50">{r.name}</h3>
                     <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${how.chip}`}>
                       <HowIcon size={13} /> {r.howTitle}
                     </span>
                   </div>
-                  <p className="mt-2 text-stone-600">{r.howText}</p>
+                  <p className="mt-2 text-stone-300">{r.howText}</p>
 
-                  <ul className="my-4 grid flex-1 gap-2 sm:grid-cols-2">
+                  <ul className="my-4 grid flex-1 content-start gap-2 sm:grid-cols-2 lg:grid-cols-1">
                     {r.perks.map((p) => (
-                      <li key={p} className="flex items-start gap-2 text-sm text-stone-600">
+                      <li key={p} className="flex items-start gap-2 text-sm text-stone-300">
                         <Check size={16} className="mt-0.5 shrink-0 text-amber-500" />
                         {p}
                       </li>
@@ -79,8 +80,8 @@ export default function Ranks() {
                       rel="noopener noreferrer"
                       className={`inline-flex w-fit items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold transition ${
                         r.featured
-                          ? 'gold-gradient text-white shadow-lg shadow-amber-500/30 hover:shadow-glow'
-                          : 'border border-amber-300 bg-white text-amber-800 hover:bg-amber-50'
+                          ? 'gold-gradient text-white shadow-lg'
+                          : 'border border-amber-500/40 bg-stone-800 text-amber-300 hover:bg-stone-800'
                       }`}
                     >
                       <ExternalLink size={16} /> {how.cta}

@@ -1,5 +1,6 @@
-﻿import { motion } from 'framer-motion'
-import { MessageCircle, Headphones, Megaphone, Users } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { Headphones, Megaphone, Users } from 'lucide-react'
+import DiscordIcon from './DiscordIcon'
 import { SERVER } from '../data/config'
 import VoxelWumpus from './VoxelWumpus'
 
@@ -20,7 +21,6 @@ export default function DiscordCard() {
       >
         {/* decoración */}
         <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="absolute -bottom-32 left-1/4 h-72 w-72 rounded-full bg-amber-300/25 blur-3xl" />
           <div
             className="absolute inset-0 opacity-50"
             style={{
@@ -32,17 +32,17 @@ export default function DiscordCard() {
 
         <div className="relative order-2 text-center lg:order-1 lg:text-left">
           <span className="badge">Comunidad</span>
-          <h2 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight text-stone-900 sm:text-5xl">
+          <h2 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight text-stone-50 sm:text-5xl">
             Únete a nuestra <span className="gold-text">Comunidad</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-lg text-lg text-stone-600 lg:mx-0">
+          <p className="mx-auto mt-4 max-w-lg text-lg text-stone-300 lg:mx-0">
             Conoce jugadores, recibe soporte y entérate antes que nadie de eventos, sorteos y novedades.
           </p>
 
           <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 lg:justify-start">
             {PERKS.map(({ icon: Icon, text }) => (
-              <li key={text} className="flex items-center gap-2 font-semibold text-stone-700">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-100 text-amber-500">
+              <li key={text} className="flex items-center gap-2 font-semibold text-stone-200">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500/15 text-amber-500">
                   <Icon size={16} />
                 </span>
                 {text}
@@ -54,9 +54,9 @@ export default function DiscordCard() {
             href={SERVER.discord}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 inline-flex items-center justify-center gap-2 rounded-2xl gold-gradient px-8 py-4 text-lg font-extrabold text-white shadow-xl shadow-amber-500/30 transition hover:-translate-y-1 hover:bg-amber-600 hover:shadow-2xl hover:shadow-amber-500/40"
+            className="mt-8 inline-flex items-center justify-center gap-2 rounded-2xl gold-gradient px-8 py-4 text-lg font-extrabold text-white shadow-xl transition hover:-translate-y-1 hover:bg-amber-600 hover:shadow-2xl"
           >
-            <MessageCircle size={22} /> Entrar al Discord
+            <DiscordIcon size={22} /> Entrar al Discord
           </a>
         </div>
 

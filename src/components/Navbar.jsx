@@ -1,6 +1,7 @@
-﻿import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, MessageCircle, Users } from 'lucide-react'
+import { Menu, X, Users } from 'lucide-react'
+import DiscordIcon from './DiscordIcon'
 import { NAV_LINKS, SERVER } from '../data/config'
 import { copyText } from '../lib/copy'
 
@@ -24,7 +25,7 @@ function StatusPill({ status }) {
         onClick={onCopy}
         title={`Copiar IP (${SERVER.javaIp})`}
         aria-label={`Jugadores online ${label}. Pulsa para copiar la IP ${SERVER.javaIp}`}
-        className="flex items-center gap-1.5 rounded-full border border-amber-200/70 bg-white/80 px-2.5 py-1.5 text-sm font-semibold text-stone-700 transition hover:border-amber-400 hover:bg-white active:scale-95 sm:gap-2 sm:px-3"
+        className="flex items-center gap-1.5 rounded-full border border-stone-700/70 bg-stone-900/80 px-2.5 py-1.5 text-sm font-semibold text-stone-200 transition hover:border-amber-400 hover:bg-stone-800 active:scale-95 sm:gap-2 sm:px-3"
       >
         <span className="relative flex h-2.5 w-2.5">
           {online && <span className={`absolute inline-flex h-full w-full animate-ping rounded-full ${dot} opacity-60`} />}
@@ -40,9 +41,9 @@ function StatusPill({ status }) {
             initial={{ opacity: 0, y: -6, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.9 }}
-            className="absolute left-1/2 top-full z-20 mt-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-stone-900 px-3 py-1.5 text-xs font-bold text-white shadow-lg"
+            className="absolute left-1/2 top-full z-20 mt-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-stone-700 px-3 py-1.5 text-xs font-bold text-white shadow-lg"
           >
-            <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rotate-45 bg-stone-900" />
+            <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rotate-45 bg-stone-700" />
             ¡IP copiada!
           </motion.div>
         )}
@@ -72,14 +73,14 @@ export default function Navbar({ status }) {
       <nav
         className={`mx-auto flex max-w-7xl items-center justify-between rounded-2xl border px-3 py-2 backdrop-blur-md transition-all duration-300 sm:px-4 ${
           scrolled
-            ? 'border-amber-200/80 bg-white/90 shadow-xl shadow-amber-900/10'
-            : 'border-amber-200/50 bg-white/70 shadow-lg shadow-amber-900/5'
+            ? 'border-stone-700/80 bg-stone-900/90 shadow-xl shadow-black/40'
+            : 'border-stone-700/50 bg-stone-900/70 shadow-lg shadow-black/40'
         }`}
       >
         <a href="#inicio" className="flex items-center gap-2.5">
           <img src="/logo.webp" alt="Logo de Minearte" className="h-10 w-10 rounded-xl object-contain" />
-          <span className="whitespace-nowrap text-base font-extrabold tracking-tight text-stone-900 sm:text-lg">
-            Minearte <span className="gold-text hidden sm:inline">Survival</span>
+          <span className="whitespace-nowrap text-base font-extrabold tracking-tight text-stone-50 sm:text-lg">
+            Minearte <span className="hidden sm:inline">Survival</span>
           </span>
         </a>
 
@@ -88,7 +89,7 @@ export default function Navbar({ status }) {
             <li key={l.href}>
               <a
                 href={l.href}
-                className="rounded-lg px-3 py-2 text-sm font-semibold text-stone-600 transition hover:bg-amber-100/70 hover:text-amber-800"
+                className="rounded-lg px-3 py-2 text-sm font-semibold text-stone-300 transition hover:bg-amber-500/15 hover:text-amber-300"
               >
                 {l.label}
               </a>
@@ -102,15 +103,15 @@ export default function Navbar({ status }) {
             href={SERVER.discord}
             target="_blank"
             rel="noopener noreferrer"
-            className="gold-gradient hidden items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold text-white shadow-lg shadow-amber-500/30 transition hover:-translate-y-0.5 hover:bg-amber-600 sm:inline-flex"
+            className="gold-gradient hidden items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-amber-600 sm:inline-flex"
           >
-            <MessageCircle size={16} /> Discord
+            <DiscordIcon size={16} /> Discord
           </a>
           <button
             onClick={() => setOpen((o) => !o)}
             aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={open}
-            className="rounded-xl p-2 text-stone-700 transition hover:bg-amber-100 lg:hidden"
+            className="rounded-xl p-2 text-stone-200 transition hover:bg-amber-500/15 lg:hidden"
           >
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -130,7 +131,7 @@ export default function Navbar({ status }) {
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="block rounded-xl px-4 py-3 font-semibold text-stone-700 hover:bg-amber-100/70"
+                className="block rounded-xl px-4 py-3 font-semibold text-stone-200 hover:bg-amber-500/15"
               >
                 {l.label}
               </a>
@@ -141,7 +142,7 @@ export default function Navbar({ status }) {
               rel="noopener noreferrer"
               className="gold-gradient mt-2 flex items-center justify-center gap-2 rounded-xl px-4 py-3 font-bold text-white sm:hidden"
             >
-              <MessageCircle size={16} /> Unirme al Discord
+              <DiscordIcon size={16} /> Unirme al Discord
             </a>
           </motion.div>
         )}
