@@ -1,11 +1,11 @@
 import { RANKS, SERVER } from '../data/config'
 import { SectionTitle } from './Features'
-import { RankArt } from './Art'
+import TwitchIcon from './TwitchIcon'
 
 const HOW = {
   vote: { url: () => SERVER.voteUrl, cta: 'Votar en 40servidoresmc' },
-  twitch: { url: () => SERVER.twitchUrl, cta: 'Suscribirme en Twitch' },
-  shop: { url: () => SERVER.shopUrl, cta: 'Ir a la tienda' },
+  twitch: { url: () => SERVER.twitchUrl, cta: 'Suscribirme en Twitch', short: 'Suscribirse', icon: TwitchIcon },
+  shop: { url: () => SERVER.shopUrl, cta: 'Ir a la tienda', short: 'Ir a la tienda' },
 }
 
 export default function Ranks() {
@@ -24,15 +24,17 @@ export default function Ranks() {
                 key={r.name}
                 className={`flex flex-col border-b-4 bg-carbon-800 ${r.featured ? 'border-naranja-400' : 'border-black'}`}
               >
-                <div className="flex h-36 items-center justify-center bg-carbon-700">
-                  <div className="scale-125">
-                    <RankArt name={r.name} />
-                  </div>
-                </div>
+                {/* cabecera con el nombre del rango, sin dibujos */}
+                <h3
+                  className={`flex h-28 items-center justify-center text-5xl uppercase ${
+                    r.featured ? 'bg-naranja-400 text-carbon-950' : 'bg-carbon-700 text-humo-50'
+                  }`}
+                >
+                  {r.name}
+                </h3>
 
                 <div className="flex flex-1 flex-col p-6">
-                  <h3 className={`text-4xl ${r.featured ? 'text-naranja-400' : 'text-humo-50'}`}>{r.name}</h3>
-                  <p className="mt-3 font-bold text-humo-50">{r.howTitle}</p>
+                  <p className="font-bold text-humo-50">{r.howTitle}</p>
                   <p className="mt-1 text-humo-300">{r.howText}</p>
 
                   <ul className="my-5 flex-1 list-[square] space-y-1 pl-5 text-humo-300 marker:text-naranja-400">
@@ -41,21 +43,30 @@ export default function Ranks() {
                     ))}
                   </ul>
 
-                  {url && (
-                    <a
-                      href={url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={r.featured ? 'btn-principal' : 'btn-secundario'}
-                    >
-                      {how.cta}
-                    </a>
-                  )}
-                  {also && (
-                    <a href={also.url()} target="_blank" rel="noopener noreferrer" className="btn-secundario mt-3">
-                      {also.cta}
-                    </a>
-                  )}
+                  {/* una sola fila: con dos botones, cada uno ocupa la mitad */}
+                  <div className="flex gap-3">
+                    {url && (
+                      <a
+                        href={url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`${r.how === 'shop' ? 'btn-principal' : 'btn-secundario'} flex-1 !px-2 text-center`}
+                      >
+                        {also ? how.short : how.cta}
+                      </a>
+                    )}
+                    {also && (
+                      <a
+                        href={also.url()}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-secundario flex-1 !px-2 text-center"
+                      >
+                        {also.icon && <also.icon size={16} />}
+                        {also.short}
+                      </a>
+                    )}
+                  </div>
                 </div>
               </article>
             )

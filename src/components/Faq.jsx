@@ -3,8 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion'
 import DiscordIcon from './DiscordIcon'
 import { FAQ, SERVER } from '../data/config'
 import { SectionTitle } from './Features'
-import { PlayerHead } from './Art'
-import PixelSprite, { TORCH } from './PixelSprite'
 
 export default function Faq() {
   const [openIndex, setOpenIndex] = useState(0)
@@ -14,12 +12,7 @@ export default function Faq() {
       <div className="mx-auto grid max-w-7xl items-start gap-12 lg:grid-cols-[1fr_2fr]">
         <div className="lg:sticky lg:top-28">
           <SectionTitle title="Preguntas frecuentes" className="!mb-8" />
-          <div className="flex items-end gap-3">
-            <PlayerHead skin="b" size={6} />
-            <PixelSprite {...TORCH} size={9} />
-            <PlayerHead skin="c" size={7} />
-          </div>
-          <h3 className="mt-5 text-xl text-humo-50">¿Te queda alguna duda?</h3>
+          <h3 className="text-xl text-humo-50">¿Te queda alguna duda?</h3>
           <p className="mt-2 text-humo-300">Nuestro equipo y la comunidad te ayudan en el Discord, a cualquier hora.</p>
           <a href={SERVER.discord} target="_blank" rel="noopener noreferrer" className="btn-secundario mt-5">
             <DiscordIcon size={18} /> Preguntar en Discord

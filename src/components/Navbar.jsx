@@ -24,7 +24,7 @@ function StatusPill({ status }) {
         onClick={onCopy}
         title={`Copiar IP (${SERVER.javaIp})`}
         aria-label={`Jugadores online ${label}. Pulsa para copiar la IP ${SERVER.javaIp}`}
-        className="flex items-center gap-2 rounded-control border border-carbon-700 px-2.5 py-1.5 text-sm font-bold text-humo-100 transition-colors hover:border-naranja-400"
+        className="flex h-9 min-w-24 items-center justify-center gap-2 rounded-control border border-carbon-700 px-3 text-sm font-bold text-humo-100 transition-colors hover:border-naranja-400"
       >
         <span className={`h-2 w-2 ${dot}`} />
         <PlayerHead skin="a" size={2} />
@@ -83,7 +83,7 @@ export default function Navbar({ status }) {
             href={SERVER.discord}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-principal !hidden !px-4 !py-2 text-sm sm:!inline-flex"
+            className="hidden h-9 w-24 items-center justify-center gap-1.5 rounded-control border border-naranja-400 bg-naranja-400 text-sm font-bold text-carbon-950 transition-colors hover:bg-naranja-300 sm:inline-flex"
           >
             <DiscordIcon size={16} /> Discord
           </a>

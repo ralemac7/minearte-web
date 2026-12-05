@@ -22,8 +22,8 @@ export default function Features() {
         <div className="border-b-4 border-black bg-carbon-800">
           <div className="relative h-72 sm:h-96">
             <img
-              src="/hero-bg.jpg"
-              alt="Aldea del mundo de Minecraft"
+              src="/survival.webp"
+              alt="Paisaje volcánico con aguas termales en Minecraft"
               loading="lazy"
               className="h-full w-full object-cover"
             />
