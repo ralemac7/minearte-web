@@ -9,20 +9,19 @@ import ScrollTop from './components/ScrollTop'
 import ShopPage from './components/shop/ShopPage'
 import LegalPage from './components/LegalPage'
 import { useServerStatus } from './hooks/useServerStatus'
+import { usePage } from './hooks/usePage'
 
 export default function App() {
   const status = useServerStatus()
-  // dos páginas estáticas: no hace falta un router
-  const isShop = window.location.pathname.startsWith('/tienda')
-  const isLegal = window.location.pathname.startsWith('/legal')
+  const page = usePage()
 
   return (
     <div className="min-h-screen bg-carbon-950">
       <Navbar status={status} />
       <main>
-        {isShop ? (
+        {page === 'tienda' ? (
           <ShopPage />
-        ) : isLegal ? (
+        ) : page === 'legal' ? (
           <LegalPage />
         ) : (
           <>

@@ -36,8 +36,21 @@
   }
 }
 
+/* fundido al cambiar de página; el navbar se queda quieto */
+header.fixed {
+  view-transition-name: navbar;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.28s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
   }
 }

@@ -63,7 +63,7 @@ export default function Navbar({ status }) {
         <a href="/#inicio" className="flex items-center gap-2.5">
           <img src="/logo.webp" alt="Logo de Minearte" className="h-10 w-10 object-contain" />
           <span className="whitespace-nowrap font-display font-black text-base text-humo-50 sm:text-lg">
-            Minearte <span className="hidden sm:inline">Survival</span>
+            Minearte
           </span>
         </a>
 

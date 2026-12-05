@@ -47,10 +47,15 @@ export default function Hero() {
               type="button"
               onClick={handleCopy}
               aria-label={`Copiar la IP ${SERVER.javaIp}`}
-              className="inline-flex max-w-full items-center gap-8 rounded-control border border-humo-400/40 bg-carbon-950 px-3.5 py-2 transition-colors hover:border-naranja-400"
+              className="group inline-flex max-w-full items-stretch overflow-hidden rounded-control border-b-2 border-black bg-carbon-800 transition-transform active:translate-y-0.5"
             >
-              <span className="truncate font-mono text-sm font-bold text-humo-50 sm:text-base">{SERVER.javaIp}</span>
-              <span role="status" className="shrink-0 text-sm font-bold text-naranja-300 underline underline-offset-4">
+              <span className="flex min-w-0 items-center truncate px-3.5 py-1 text-base font-black text-humo-50">
+                {SERVER.javaIp}
+              </span>
+              <span
+                role="status"
+                className="flex w-20 shrink-0 items-center justify-center bg-naranja-400 text-sm font-bold text-carbon-950 group-hover:bg-naranja-300"
+              >
                 {copied ? 'Copiada' : 'Copiar'}
               </span>
             </button>
@@ -60,7 +65,7 @@ export default function Hero() {
           </div>
 
           {/* CTAs */}
-          <div className="mt-6 flex w-full max-w-lg flex-col gap-3 sm:flex-row">
+          <div className="mt-6 flex w-full max-w-lg flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
             <a href={SERVER.discord} target="_blank" rel="noopener noreferrer" className="btn-principal">
               <DiscordIcon size={20} /> Unirme al Discord
             </a>

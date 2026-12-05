@@ -1,9 +1,12 @@
-import { useEffect, useState } from 'react'
-import { SectionTitle } from '../Features'
+import { useEffect, useRef, useState } from 'react'
 import { SERVER } from '../../data/config'
+import DiscordIcon from '../DiscordIcon'
 import { getCategories, TEBEX_TOKEN } from '../../lib/tebex'
 import { useShop } from '../../hooks/useShop'
-import LoginPanel from './LoginPanel'
+import UserCard from './UserCard'
+import ShopInfo from './ShopInfo'
+import LoginDialog from './LoginDialog'
+import { useInnerScroll } from '../../hooks/useInnerScroll'
 import PackageCard from './PackageCard'
 import Cart from './Cart'
 import Checkout from './Checkout'
@@ -19,10 +22,14 @@ const initialResult = () => {
 
 export default function ShopPage() {
   const shop = useShop()
+  const panel = useRef(null) // columna derecha, con su propio scroll en escritorio
+  useInnerScroll(panel)
   const [categories, setCategories] = useState(null)
   const [loadError, setLoadError] = useState('')
   const [result, setResult] = useState(initialResult)
   const [paying, setPaying] = useState(false)
+  const [selected, setSelected] = useState(null) // sección elegida
+  const [asking, setAsking] = useState(false) // popup de login
 
   const load = () => {
     setLoadError('')
@@ -60,11 +67,20 @@ export default function ShopPage() {
   const inCart = new Set(shop.basket?.packages?.map((p) => p.id))
   const visible = (categories ?? []).filter((c) => c.packages?.length)
 
-  return (
-    <section className="min-h-screen px-4 pb-24 pt-28 sm:px-6">
-      <div className="mx-auto max-w-7xl">
-        <SectionTitle title="Tienda" subtitle="Rangos y extras para tu aventura. La entrega se hace en el servidor." />
+  // sin sección elegida se muestra la información de la tienda
+  const current = shop.username ? visible.find((c) => c.id === selected) : null
 
+  const choose = (id) => {
+    panel.current?.scrollTo({ top: 0 })
+    setSelected(id)
+    setResult(null)
+    if (!shop.username) setAsking(true)
+  }
+
+  return (
+    <>
+    <section className="min-h-screen px-4 pb-20 pt-24 sm:px-6 lg:min-h-0 lg:pb-6">
+      <div className="mx-auto max-w-6xl">
         {result && (
           <div
             role="status"
@@ -82,15 +98,22 @@ export default function ShopPage() {
         )}
 
         {MAINTENANCE && (
-          <div className="border-l-4 border-naranja-400 bg-carbon-800 p-5">
-            <h3 className="text-2xl text-humo-50">Tienda en mantenimiento</h3>
-            <p className="mt-1 text-humo-300">
-              Volvemos pronto. Si tienes alguna duda, pregunta en nuestro{' '}
-              <a href={SERVER.discord} className="underline underline-offset-4">
-                Discord
-              </a>
-              .
+          <div className="flex min-h-[calc(100svh-11rem)] flex-col items-center justify-center text-center">
+            <img src="/logo.webp" alt="" className="h-44 w-44 object-contain sm:h-56 sm:w-56" />
+            <h1 className="mt-6 text-4xl uppercase text-humo-50 sm:text-5xl">
+              Tienda en <span className="text-naranja-400">mantenimiento</span>
+            </h1>
+            <p className="mt-3 max-w-md text-lg text-humo-300">
+              Estamos preparando la tienda. Volvemos pronto; los avisos salen en Discord.
             </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href={SERVER.discord} target="_blank" rel="noopener noreferrer" className="btn-principal">
+                <DiscordIcon size={20} /> Unirme al Discord
+              </a>
+              <a href="/#inicio" className="btn-secundario">
+                Volver a la web
+              </a>
+            </div>
           </div>
         )}
 
@@ -108,29 +131,59 @@ export default function ShopPage() {
           <Checkout ident={shop.basket.ident} onComplete={completed} onCancel={cancelled} />
         )}
 
-        {/* primero el login: los paquetes y el carrito salen después */}
-        {OPEN && !paying && !shop.username && (
-          <div className="mx-auto max-w-2xl space-y-4">
-            <LoginPanel username={null} busy={shop.busy} onLogin={shop.login} />
-            {shop.error && (
-              <p role="alert" className="border-l-4 border-lava bg-carbon-800 p-4 text-humo-100">
-                {shop.error}
-              </p>
-            )}
-          </div>
-        )}
+        {/* secciones a la izquierda; a la derecha la información o los paquetes */}
+        {OPEN && !paying && (
+          <div className="grid items-start gap-8 lg:h-[calc(100vh-7.5rem)] lg:grid-cols-[17rem_1fr] lg:grid-rows-[100%] lg:gap-16">
+            <aside className="flex flex-col gap-6 lg:h-full lg:overflow-y-auto lg:[scrollbar-width:none]">
+              <UserCard username={shop.username} onLogin={() => setAsking(true)} onLogout={shop.logout} />
 
-        {OPEN && !paying && shop.username && (
-          <div className="grid items-start gap-8 lg:grid-cols-[1fr_20rem]">
-            <div className="space-y-10">
-              <LoginPanel username={shop.username} busy={shop.busy} onLogin={shop.login} onLogout={shop.logout} />
+              <nav aria-label="Secciones de la tienda" className="flex flex-col gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    panel.current?.scrollTo({ top: 0 })
+                    setSelected(null)
+                  }}
+                  aria-pressed={!current}
+                  className={`${!current ? 'btn-secundario !border-naranja-400 !text-naranja-300' : 'btn-secundario'} w-full !justify-start text-left !py-4 text-lg`}
+                >
+                  Bienvenida
+                </button>
+                {visible.map((category) => (
+                  <button
+                    key={category.id}
+                    type="button"
+                    onClick={() => choose(category.id)}
+                    aria-pressed={current?.id === category.id}
+                    className={`${current?.id === category.id ? 'btn-principal' : 'btn-secundario'} w-full !justify-start text-left !py-4 text-lg`}
+                  >
+                    {category.name}
+                  </button>
+                ))}
+              </nav>
 
-              {shop.error && (
+              {shop.username && (
+                <div className="lg:mt-auto">
+                <Cart
+                  basket={shop.basket}
+                  busy={shop.busy}
+                  onRemove={shop.remove}
+                  onCheckout={() => {
+                    setResult(null)
+                    setPaying(true)
+                    window.scrollTo({ top: 0 })
+                  }}
+                />
+                </div>
+              )}
+            </aside>
+
+            <div ref={panel} className="min-w-0 space-y-8 lg:h-full lg:overflow-y-auto lg:[scrollbar-width:none]">
+              {shop.username && shop.error && (
                 <p role="alert" className="border-l-4 border-lava bg-carbon-800 p-4 text-humo-100">
                   {shop.error}
                 </p>
               )}
-
               {loadError && (
                 <div role="alert" className="border-l-4 border-lava bg-carbon-800 p-4 text-humo-100">
                   <p>{loadError}</p>
@@ -139,37 +192,36 @@ export default function ShopPage() {
                   </button>
                 </div>
               )}
-
               {!categories && !loadError && <p className="text-humo-300">Cargando la tienda…</p>}
               {categories && visible.length === 0 && <p className="text-humo-300">Todavía no hay productos.</p>}
 
-              {visible.map((category) => (
-                <div key={category.id}>
-                  <h2 className="mb-4 text-3xl text-humo-50">{category.name}</h2>
+              {current ? (
+                <div>
+                  <h2 className="mb-4 text-3xl text-humo-50">{current.name}</h2>
                   <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-                    {category.packages.map((pkg) => (
+                    {current.packages.map((pkg) => (
                       <PackageCard key={pkg.id} pkg={pkg} inCart={inCart.has(pkg.id)} busy={shop.busy} onAdd={add} />
                     ))}
                   </div>
                 </div>
-              ))}
-            </div>
-
-            <div className="lg:sticky lg:top-24">
-              <Cart
-                basket={shop.basket}
-                busy={shop.busy}
-                onRemove={shop.remove}
-                onCheckout={() => {
-                  setResult(null)
-                  setPaying(true)
-                  window.scrollTo({ top: 0 })
-                }}
-              />
+              ) : (
+                <ShopInfo />
+              )}
             </div>
           </div>
         )}
       </div>
     </section>
+    <LoginDialog
+      open={asking && !shop.username}
+      busy={shop.busy}
+      error={shop.error}
+      onLogin={shop.login}
+      onClose={() => {
+        setAsking(false)
+        if (!shop.username) setSelected(null)
+      }}
+    />
+    </>
   )
 }
