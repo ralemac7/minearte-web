@@ -9,8 +9,7 @@
   // Enlaces opcionales: si se rellenan, aparece el botón correspondiente en la sección de rangos.
   voteUrl: 'https://www.40servidoresmc.es', // TODO: cambiar por la página de votación de tu servidor en 40servidoresmc
   twitchUrl: 'https://www.twitch.tv/petecuh', // canal de Twitch
-  // TEMPORAL: apunta a hypixel.net para probar el widget. Cambiar a 'https://api.mcsrvstat.us/2/mc.minearte.net' cuando el servidor esté online.
-  statusApi: 'https://api.mcsrvstat.us/2/hypixel.net',
+  statusApi: 'https://api.mcsrvstat.us/2/mc.minearte.net',
 }
 
 export const NAV_LINKS = [
