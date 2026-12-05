@@ -1,7 +1,7 @@
 ﻿import { useState } from 'react'
 
-// Captura del mundo: public/hero-bg.jpg
-const HERO_IMAGE = '/hero-bg.jpg'
+// Captura del mundo: public/hero-bg.webp
+const HERO_IMAGE = '/hero-bg.webp'
 
 export default function HeroBackground() {
   const [loaded, setLoaded] = useState(false)
