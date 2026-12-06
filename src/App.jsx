@@ -11,9 +11,9 @@ import LegalPage from './components/LegalPage'
 import { useServerStatus } from './hooks/useServerStatus'
 import { usePage } from './hooks/usePage'
 
-export default function App() {
+export default function App({ initialPage }) {
   const status = useServerStatus()
-  const page = usePage()
+  const page = usePage(initialPage)
 
   return (
     <div className="min-h-screen bg-carbon-950">

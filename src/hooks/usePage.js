@@ -2,12 +2,11 @@
 // Las URL siguen siendo reales (/, /tienda/, /legal/): al entrar directo o recargar funciona igual.
 import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
+import { applyMeta, pageOf } from '../lib/seo'
 
-const pageOf = (pathname) =>
-  pathname.startsWith('/tienda') ? 'tienda' : pathname.startsWith('/legal') ? 'legal' : 'inicio'
-
-export function usePage() {
-  const [page, setPage] = useState(() => pageOf(window.location.pathname))
+// initialPage lo pasa el prerenderizado (en el servidor no existe window)
+export function usePage(initialPage) {
+  const [page, setPage] = useState(() => initialPage ?? pageOf(window.location.pathname))
 
   useEffect(() => {
     window.history.scrollRestoration = 'manual'
@@ -15,7 +14,7 @@ export function usePage() {
     const show = (url) => {
       const update = () => {
         flushSync(() => setPage(pageOf(url.pathname)))
-        if (pageOf(url.pathname) === 'inicio') document.title = 'Minearte Survival - Inicio'
+        applyMeta(pageOf(url.pathname))
         const target = url.hash && url.hash !== '#inicio' && document.getElementById(url.hash.slice(1))
         if (target) target.scrollIntoView({ behavior: 'instant' })
         else window.scrollTo({ top: 0, behavior: 'instant' })

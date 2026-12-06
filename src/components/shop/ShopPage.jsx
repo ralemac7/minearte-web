@@ -16,6 +16,7 @@ const MAINTENANCE = import.meta.env.VITE_SHOP_MAINTENANCE === 'true'
 const OPEN = TEBEX_TOKEN && !MAINTENANCE
 
 const initialResult = () => {
+  if (typeof window === 'undefined') return null
   const value = new URLSearchParams(window.location.search).get('pago')
   return value === 'completado' || value === 'cancelado' ? value : null
 }
