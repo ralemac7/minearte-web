@@ -6,6 +6,8 @@ import { SERVER } from '../data/config'
 // Formulario de postulación a staff. Lo envía al Worker, que lo publica en un canal privado de Discord.
 const ENDPOINT = import.meta.env.VITE_APPLY_ENDPOINT
 const SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY
+// interruptor para abrir o cerrar la recepción de postulaciones
+const OPEN = import.meta.env.VITE_APPLY_OPEN === 'true'
 
 const QUESTIONS = [
   { id: 'minecraft', label: 'Nick de Minecraft', min: 3, max: 32, hint: 'Si juegas en Bedrock, con el punto delante.' },
@@ -148,7 +150,7 @@ export default function ApplyPage() {
     }
   }
 
-  const closed = !ENDPOINT || !SITE_KEY
+  const closed = !OPEN || !ENDPOINT || !SITE_KEY
 
   return (
     <section className="px-4 pb-24 pt-28 sm:px-6">

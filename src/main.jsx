@@ -1,13 +1,13 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import App from './App.jsx'
-import Maintenance from './components/Maintenance.jsx'
+import Root from './Root.jsx'
+import { pageOf } from './lib/seo'
 import './index.css'
 
 const root = document.getElementById('root')
 const app = (
   <React.StrictMode>
-    {import.meta.env.VITE_SITE_MAINTENANCE === 'true' ? <Maintenance /> : <App />}
+    <Root page={pageOf(window.location.pathname)} />
   </React.StrictMode>
 )
 

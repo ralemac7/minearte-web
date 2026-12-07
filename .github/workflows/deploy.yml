@@ -30,6 +30,7 @@ jobs:
           VITE_SHOP_MAINTENANCE: ${{ vars.VITE_SHOP_MAINTENANCE || 'false' }}
           VITE_TEBEX_PUBLIC_TOKEN: ${{ vars.VITE_TEBEX_PUBLIC_TOKEN }}
           VITE_TEBEX_BEDROCK_PREFIX: ${{ vars.VITE_TEBEX_BEDROCK_PREFIX || '.' }}
+          VITE_APPLY_OPEN: ${{ vars.VITE_APPLY_OPEN || 'false' }}
           VITE_APPLY_ENDPOINT: ${{ vars.VITE_APPLY_ENDPOINT }}
           VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
       - uses: actions/upload-pages-artifact@v3
