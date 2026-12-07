@@ -58,7 +58,7 @@ async function turnstileOk(token, ip, env) {
 
 function embed(clean) {
   return {
-    username: 'Postulaciones Minearte',
+    username: 'Postulaciones Web',
     allowed_mentions: { parse: [] }, // nadie puede colar un @everyone
     embeds: [
       {
