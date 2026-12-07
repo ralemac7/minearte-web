@@ -11,7 +11,7 @@ const OPEN = import.meta.env.VITE_APPLY_OPEN === 'true'
 
 const QUESTIONS = [
   { id: 'name', label: 'Preséntate, ¿cómo te llamas?', min: 2, max: 500, long: true, rows: 3 },
-  { id: 'minecraft', label: '¿Cuál es tu nick de Minecraft?', min: 3, max: 32, hint: 'Si juegas en Bedrock, con el punto delante.' },
+  { id: 'minecraft', label: '¿Cuál es tu nick de Minecraft?', min: 3, max: 32 },
   { id: 'platform', label: '¿En qué plataforma juegas?', type: 'choice', options: ['Java', 'Bedrock'] },
   { id: 'age', label: '¿Qué edad tienes?', min: 1, max: 3, type: 'number' },
   { id: 'location', label: '¿De qué país eres, y ciudad?', min: 2, max: 80 },
