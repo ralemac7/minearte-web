@@ -50,6 +50,7 @@ function build(page, prerender) {
 const jobs = [
   ['inicio', 'dist/index.html', true],
   ['legal', 'dist/legal/index.html', true],
+  ['postulaciones', 'dist/postulaciones/index.html', true],
   ['tienda', 'dist/tienda/index.html', false],
 ]
 for (const [page, file, prerender] of jobs) {

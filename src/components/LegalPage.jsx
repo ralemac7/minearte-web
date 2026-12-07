@@ -71,14 +71,26 @@ const SECTIONS = [
         </p>
         <p>
           La web usa servicios externos que reciben datos técnicos como tu dirección IP: GitHub Pages (alojamiento),
-          Google Fonts (tipografía), mcsrvstat.us (jugadores conectados), mc-heads.net (imagen de tu personaje) y Tebex
-          (tienda y pago, que puede usar sus propias cookies).
+          Google Fonts (tipografía), mcsrvstat.us (jugadores conectados), mc-heads.net (imagen de tu personaje), Tebex
+          (tienda y pago, que puede usar sus propias cookies) y Cloudflare (formulario de postulaciones).
         </p>
         <p>
           Puedes pedir acceder, corregir o borrar tus datos en el correo de contacto, y reclamar ante la{' '}
           <A href="https://www.aepd.es">Agencia Española de Protección de Datos</A>.
         </p>
       </>
+    ),
+  },
+  {
+    title: 'Postulaciones de staff',
+    body: (
+      <p>
+        Si envías una postulación, tus respuestas (nick, usuario de Discord, edad, zona horaria y lo que escribas) llegan
+        a un canal privado de nuestro Discord que solo ve el equipo del servidor, y se usan únicamente para valorarla.
+        Para frenar bots, el formulario usa Cloudflare Turnstile, y el envío pasa por Cloudflare. Puedes pedir que
+        borremos tu postulación en el correo de contacto. Si tienes menos de 14 años, necesitas el permiso de tu padre,
+        madre o tutor para enviarla.
+      </p>
     ),
   },
   {

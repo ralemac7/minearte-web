@@ -19,10 +19,15 @@ export const PAGES = {
     title: 'Minearte Survival - Legal e info',
     description: 'Condiciones de compra, entrega, reembolsos y tratamiento de datos de Minearte Survival.',
   },
+  postulaciones: {
+    path: '/postulaciones/',
+    title: 'Minearte Survival - Postulaciones de staff',
+    description: '¿Quieres formar parte del staff de Minearte Survival? Envía tu postulación para entrar como Helper.',
+  },
 }
 
 export const pageOf = (pathname) =>
-  pathname.startsWith('/tienda') ? 'tienda' : pathname.startsWith('/legal') ? 'legal' : 'inicio'
+  Object.keys(PAGES).find((page) => page !== 'inicio' && pathname.startsWith(PAGES[page].path.slice(0, -1))) ?? 'inicio'
 
 // Actualiza título, descripción y canonical en el navegador al cambiar de página
 export function applyMeta(page) {

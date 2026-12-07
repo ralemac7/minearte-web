@@ -37,6 +37,11 @@ export default function Footer() {
                 Discord
               </a>
             </li>
+            <li>
+              <a href="/postulaciones/" className="transition hover:text-naranja-300">
+                Postulaciones de staff
+              </a>
+            </li>
             {SERVER.voteUrl && (
               <li>
                 <a href={SERVER.voteUrl} target="_blank" rel="noopener noreferrer" className="transition hover:text-naranja-300">

@@ -1,0 +1,109 @@
+// Recibe las postulaciones de staff de la web y las reenvía a un canal privado de Discord.
+// La URL del webhook y la clave de Turnstile son secretos del Worker: nunca llegan al navegador.
+
+const FIELDS = {
+  minecraft: { label: 'Nick de Minecraft', min: 3, max: 32 },
+  discord: { label: 'Usuario de Discord', min: 2, max: 40 },
+  age: { label: 'Edad', min: 1, max: 3 },
+  timezone: { label: 'País / zona horaria', min: 2, max: 60 },
+  hours: { label: 'Horas a la semana', min: 1, max: 60 },
+  experience: { label: 'Experiencia como staff', min: 10, max: 1000 },
+  why: { label: 'Por qué quiere entrar y qué aportaría', min: 30, max: 1000 },
+  caseInsult: { label: 'Caso: un jugador insulta a otro en el chat', min: 20, max: 800 },
+  caseHack: { label: 'Caso: sospechas que alguien usa hacks', min: 20, max: 800 },
+}
+
+const json = (body, status, headers) =>
+  new Response(JSON.stringify(body), { status, headers: { ...headers, 'Content-Type': 'application/json' } })
+
+function cors(request, env) {
+  const origin = request.headers.get('Origin') ?? ''
+  const allowed = (env.ALLOWED_ORIGINS ?? '').split(',').map((s) => s.trim())
+  if (!allowed.includes(origin)) return null
+  return {
+    'Access-Control-Allow-Origin': origin,
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Max-Age': '86400',
+    Vary: 'Origin',
+  }
+}
+
+function validate(data) {
+  const clean = {}
+  for (const [key, { min, max }] of Object.entries(FIELDS)) {
+    const value = typeof data[key] === 'string' ? data[key].trim() : ''
+    if (value.length < min || value.length > max) return { error: key }
+    clean[key] = value
+  }
+  if (!/^\d{1,3}$/.test(clean.age) || +clean.age < 8 || +clean.age > 99) return { error: 'age' }
+  if (!/^[.\w]{3,32}$/.test(clean.minecraft)) return { error: 'minecraft' }
+  if (data.consent !== true) return { error: 'consent' }
+  return { clean }
+}
+
+async function turnstileOk(token, ip, env) {
+  if (typeof token !== 'string' || !token) return false
+  const form = new FormData()
+  form.append('secret', env.TURNSTILE_SECRET)
+  form.append('response', token)
+  if (ip) form.append('remoteip', ip)
+  const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: form })
+  const out = await res.json().catch(() => ({}))
+  return out.success === true
+}
+
+function embed(clean) {
+  return {
+    username: 'Postulaciones Minearte',
+    allowed_mentions: { parse: [] }, // nadie puede colar un @everyone
+    embeds: [
+      {
+        title: `Postulación de staff: ${clean.minecraft}`,
+        color: 0xff7a00,
+        thumbnail: { url: `https://mc-heads.net/avatar/${encodeURIComponent(clean.minecraft)}/64` },
+        fields: Object.entries(FIELDS).map(([key, { label, max }]) => ({
+          name: label,
+          value: clean[key],
+          inline: max <= 60,
+        })),
+        timestamp: new Date().toISOString(),
+      },
+    ],
+  }
+}
+
+export default {
+  async fetch(request, env) {
+    const headers = cors(request, env)
+    if (!headers) return new Response('Origen no permitido', { status: 403 })
+    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers })
+    if (request.method !== 'POST') return json({ error: 'method' }, 405, headers)
+
+    const ip = request.headers.get('CF-Connecting-IP') ?? ''
+    if (env.APPLY_LIMIT) {
+      const { success } = await env.APPLY_LIMIT.limit({ key: ip || 'sin-ip' })
+      if (!success) return json({ error: 'rate' }, 429, headers)
+    }
+
+    if (Number(request.headers.get('Content-Length') ?? 0) > 20000) return json({ error: 'size' }, 413, headers)
+    const data = await request.json().catch(() => null)
+    if (!data || typeof data !== 'object') return json({ error: 'body' }, 400, headers)
+
+    // campo trampa: invisible para personas, los bots lo rellenan
+    if (data.website) return json({ ok: true }, 200, headers)
+
+    const { clean, error } = validate(data)
+    if (error) return json({ error: 'field', field: error }, 400, headers)
+
+    if (!(await turnstileOk(data.token, ip, env))) return json({ error: 'captcha' }, 400, headers)
+
+    const res = await fetch(`${env.DISCORD_WEBHOOK}?wait=true`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(embed(clean)),
+    })
+    if (!res.ok) return json({ error: 'discord' }, 502, headers)
+    return json({ ok: true }, 200, headers)
+  },
+}

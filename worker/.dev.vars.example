@@ -1,0 +1,5 @@
+# Copia como .dev.vars para probar en local (npx wrangler dev). No se sube a Git.
+# Claves de prueba oficiales de Turnstile: siempre aprueban.
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+DISCORD_WEBHOOK=http://localhost:8790/webhook
+ALLOWED_ORIGINS=http://localhost:5199

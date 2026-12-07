@@ -1,0 +1,15 @@
+# Worker de postulaciones de staff (Cloudflare Workers, plan gratuito)
+# Secretos (no van aquí): npx wrangler secret put DISCORD_WEBHOOK  /  npx wrangler secret put TURNSTILE_SECRET
+name = "minearte-postulaciones"
+main = "src/index.js"
+account_id = "3705d9c57d0e6d50284bfe9ba1b5232a"
+compatibility_date = "2026-11-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://minearte.net,https://www.minearte.net"
+
+# Máximo 3 envíos por minuto desde la misma IP
+[[ratelimits]]
+name = "APPLY_LIMIT"
+namespace_id = "1001"
+simple = { limit = 3, period = 60 }
