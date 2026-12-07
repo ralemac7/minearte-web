@@ -2,15 +2,16 @@
 // La URL del webhook y la clave de Turnstile son secretos del Worker: nunca llegan al navegador.
 
 const FIELDS = {
-  minecraft: { label: 'Nick de Minecraft', min: 3, max: 32 },
-  discord: { label: 'Usuario de Discord', min: 2, max: 40 },
-  age: { label: 'Edad', min: 1, max: 3 },
-  timezone: { label: 'País / zona horaria', min: 2, max: 60 },
-  hours: { label: 'Horas a la semana', min: 1, max: 60 },
-  experience: { label: 'Experiencia como staff', min: 10, max: 1000 },
-  why: { label: 'Por qué quiere entrar y qué aportaría', min: 30, max: 1000 },
-  caseInsult: { label: 'Caso: un jugador insulta a otro en el chat', min: 20, max: 800 },
-  caseHack: { label: 'Caso: sospechas que alguien usa hacks', min: 20, max: 800 },
+  name: { label: 'Presentación', min: 2, max: 500 },
+  minecraft: { label: 'Nick de Minecraft', min: 3, max: 32, inline: true },
+  platform: { label: 'Plataforma', min: 4, max: 7, inline: true },
+  age: { label: 'Edad', min: 1, max: 3, inline: true },
+  location: { label: 'País y ciudad', min: 2, max: 80, inline: true },
+  freeTime: { label: 'Tiempo libre a diario', min: 1, max: 100, inline: true },
+  discord: { label: 'Usuario de Discord', min: 2, max: 40, inline: true },
+  experience: { label: '¿Ha sido staff en otro servidor?', min: 2, max: 1000 },
+  mature: { label: '¿Se considera lo suficientemente maduro?', min: 2, max: 500 },
+  contribute: { label: 'Qué puede aportar y comandos que conoce', min: 10, max: 1000 },
 }
 
 const json = (body, status, headers) =>
@@ -38,6 +39,7 @@ function validate(data) {
   }
   if (!/^\d{1,3}$/.test(clean.age) || +clean.age < 8 || +clean.age > 99) return { error: 'age' }
   if (!/^[.\w]{3,32}$/.test(clean.minecraft)) return { error: 'minecraft' }
+  if (!['Java', 'Bedrock'].includes(clean.platform)) return { error: 'platform' }
   if (data.consent !== true) return { error: 'consent' }
   return { clean }
 }
@@ -63,10 +65,10 @@ function embed(clean) {
         title: `Postulación de staff: ${clean.minecraft}`,
         color: 0xff7a00,
         thumbnail: { url: `https://mc-heads.net/avatar/${encodeURIComponent(clean.minecraft)}/64` },
-        fields: Object.entries(FIELDS).map(([key, { label, max }]) => ({
+        fields: Object.entries(FIELDS).map(([key, { label, inline }]) => ({
           name: label,
           value: clean[key],
-          inline: max <= 60,
+          inline: Boolean(inline),
         })),
         timestamp: new Date().toISOString(),
       },

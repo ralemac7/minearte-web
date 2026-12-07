@@ -84,13 +84,19 @@ const SECTIONS = [
   {
     title: 'Postulaciones de staff',
     body: (
-      <p>
-        Si envías una postulación, tus respuestas (nick, usuario de Discord, edad, zona horaria y lo que escribas) llegan
-        a un canal privado de nuestro Discord que solo ve el equipo del servidor, y se usan únicamente para valorarla.
-        Para frenar bots, el formulario usa Cloudflare Turnstile, y el envío pasa por Cloudflare. Puedes pedir que
-        borremos tu postulación en el correo de contacto. Si tienes menos de 14 años, necesitas el permiso de tu padre,
-        madre o tutor para enviarla.
-      </p>
+      <>
+        <p>
+          Si envías una postulación, tus respuestas (nombre, nick de Minecraft, plataforma, edad, país y ciudad,
+          tiempo libre, usuario de Discord y todo lo que escribas en el formulario) se publican en un canal privado de
+          nuestro Discord que solo ve el equipo del servidor. Las usamos únicamente para valorar tu postulación y, si te
+          aceptamos, para contactarte por Discord.
+        </p>
+        <p>
+          El envío pasa por Cloudflare, que lo reenvía a Discord sin guardarlo, y el formulario usa Cloudflare Turnstile
+          para frenar bots. No guardamos las postulaciones en ningún otro sitio. Puedes pedir que borremos la tuya en el
+          correo de contacto. Si tienes menos de 14 años, necesitas el permiso de tu padre, madre o tutor para enviarla.
+        </p>
+      </>
     ),
   },
   {

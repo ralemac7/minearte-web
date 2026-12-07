@@ -10,15 +10,16 @@ const SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY
 const OPEN = import.meta.env.VITE_APPLY_OPEN === 'true'
 
 const QUESTIONS = [
-  { id: 'minecraft', label: 'Nick de Minecraft', min: 3, max: 32, hint: 'Si juegas en Bedrock, con el punto delante.' },
-  { id: 'discord', label: 'Usuario de Discord', min: 2, max: 40, hint: 'Te escribiremos por aquí.' },
-  { id: 'age', label: 'Edad', min: 1, max: 3, type: 'number' },
-  { id: 'timezone', label: 'País o zona horaria', min: 2, max: 60, placeholder: 'España, Argentina, México…' },
-  { id: 'hours', label: 'Horas a la semana que puedes dedicar', min: 1, max: 60, placeholder: 'Ej.: 10 horas, sobre todo por las tardes' },
-  { id: 'experience', label: '¿Has sido staff antes?', min: 10, max: 1000, long: true, hint: 'Dónde, qué hacías y durante cuánto tiempo. Si no tienes experiencia, dilo sin problema.' },
-  { id: 'why', label: '¿Por qué quieres entrar y qué aportarías?', min: 30, max: 1000, long: true },
-  { id: 'caseInsult', label: 'Un jugador insulta a otro en el chat. ¿Qué haces?', min: 20, max: 800, long: true },
-  { id: 'caseHack', label: 'Sospechas que alguien usa hacks. ¿Qué haces?', min: 20, max: 800, long: true },
+  { id: 'name', label: 'Preséntate, ¿cómo te llamas?', min: 2, max: 500, long: true, rows: 3 },
+  { id: 'minecraft', label: '¿Cuál es tu nick de Minecraft?', min: 3, max: 32, hint: 'Si juegas en Bedrock, con el punto delante.' },
+  { id: 'platform', label: '¿En qué plataforma juegas?', type: 'choice', options: ['Java', 'Bedrock'] },
+  { id: 'age', label: '¿Qué edad tienes?', min: 1, max: 3, type: 'number' },
+  { id: 'location', label: '¿De qué país eres, y ciudad?', min: 2, max: 80 },
+  { id: 'freeTime', label: '¿Cuánto tiempo libre tienes a diario?', min: 1, max: 100 },
+  { id: 'experience', label: '¿Has sido staff en algún otro servidor? ¿Si es así, cuál? ¿Lo sigues siendo?', min: 2, max: 1000, long: true },
+  { id: 'mature', label: '¿Te consideras lo suficientemente maduro?', min: 2, max: 500, long: true, rows: 3 },
+  { id: 'contribute', label: 'Cuéntanos, ¿qué puedes aportar al servidor?, ¿sabes de algún comando para el puesto?', min: 10, max: 1000, long: true, hint: 'Escribe los máximos posibles.' },
+  { id: 'discord', label: 'En caso de que te aceptemos necesitamos contactar contigo, ¿cuál es tu usuario de Discord?', min: 2, max: 40, wide: true },
 ]
 
 const ERRORS = {
@@ -90,18 +91,39 @@ function Field({ q, value, onChange }) {
     className: inputClass,
   }
   return (
-    <div className={q.long ? 'sm:col-span-2' : ''}>
-      <label htmlFor={q.id} className="mb-1.5 block font-bold text-humo-50">
-        {q.label}
-      </label>
+    <div className={q.long || q.wide ? 'sm:col-span-2' : ''}>
+      {q.type === 'choice' ? (
+        <p id={`${q.id}-label`} className="mb-1.5 block font-bold text-humo-50">
+          {q.label}
+        </p>
+      ) : (
+        <label htmlFor={q.id} className="mb-1.5 block font-bold text-humo-50">
+          {q.label}
+        </label>
+      )}
       {q.hint && (
         <p id={`${q.id}-hint`} className="mb-2 text-sm text-humo-400">
           {q.hint}
         </p>
       )}
-      {q.long ? (
+      {q.type === 'choice' ? (
+        <div className="flex gap-3" role="radiogroup" aria-labelledby={`${q.id}-label`}>
+          {q.options.map((option) => (
+            <button
+              key={option}
+              type="button"
+              role="radio"
+              aria-checked={value === option}
+              onClick={() => onChange(q.id, option)}
+              className={`${value === option ? 'btn-principal' : 'btn-secundario'} flex-1 !py-2.5`}
+            >
+              {option}
+            </button>
+          ))}
+        </div>
+      ) : q.long ? (
         <>
-          <textarea rows={5} {...common} className={`${inputClass} resize-y`} />
+          <textarea rows={q.rows ?? 5} {...common} className={`${inputClass} resize-y`} />
           <p className="mt-1 text-right text-xs tabular-nums text-humo-400">
             {value.length}/{q.max}
           </p>
@@ -131,6 +153,7 @@ export default function ApplyPage() {
   const submit = async (event) => {
     event.preventDefault()
     setError('')
+    if (!answers.platform) return setError('Elige en qué plataforma juegas.')
     if (!token) return setError('Completa la comprobación anti-bots antes de enviar.')
     setState('sending')
     try {
