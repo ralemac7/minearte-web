@@ -50,6 +50,7 @@ async function turnstileOk(token, ip, env) {
   if (ip) form.append('remoteip', ip)
   const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: form })
   const out = await res.json().catch(() => ({}))
+  if (out.success !== true) console.log('turnstile', JSON.stringify(out['error-codes'] ?? out))
   return out.success === true
 }
 
