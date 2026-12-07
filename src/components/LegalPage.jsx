@@ -113,7 +113,7 @@ export default function LegalPage() {
   return (
     <section className="px-4 pb-24 pt-28 sm:px-6">
       <div className="mx-auto max-w-3xl">
-        <SectionTitle title="Legal e info" subtitle="Lo que conviene saber antes de comprar." />
+        <SectionTitle title="Legal e info" subtitle="Lo que conviene saber antes de acceder a nuestra web." />
         <div className="divide-y divide-carbon-700 border-y border-carbon-700">
           {SECTIONS.map((s) => (
             <div key={s.title} className="py-6">
