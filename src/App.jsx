@@ -9,6 +9,7 @@ import ScrollTop from './components/ScrollTop'
 import ShopPage from './components/shop/ShopPage'
 import LegalPage from './components/LegalPage'
 import ApplyPage from './components/ApplyPage'
+import RulesPage from './components/RulesPage'
 import { useServerStatus } from './hooks/useServerStatus'
 import { usePage } from './hooks/usePage'
 
@@ -24,6 +25,8 @@ export default function App({ initialPage }) {
           <ShopPage />
         ) : page === 'legal' ? (
           <LegalPage />
+        ) : page === 'reglas' ? (
+          <RulesPage />
         ) : page === 'postulaciones' ? (
           <ApplyPage />
         ) : (

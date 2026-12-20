@@ -19,6 +19,7 @@ export const NAV_LINKS = [
   { label: 'Características', href: '/#caracteristicas' },
   { label: 'Rangos', href: '/#rangos' },
   { label: 'FAQ', href: '/#faq' },
+  { label: 'Reglas', href: '/reglas/' },
   { label: 'Tienda', href: SERVER.shopUrl },
 ]
 
@@ -103,3 +104,55 @@ export const RANKS = [
   },
 ]
 
+
+// Reglas del servidor (página /reglas/). Cada bloque es una categoría con su lista de normas.
+// Son de ejemplo: edita aquí los textos y se actualiza la página.
+export const RULES = [
+  {
+    title: 'Respeto',
+    items: [
+      'Trata a todos los jugadores y al staff con respeto. Los insultos, las burlas y el acoso no se toleran.',
+      'No se permite la discriminación de ningún tipo ni los mensajes de odio.',
+      'Evita el spam, las mayúsculas excesivas y el flood en el chat.',
+    ],
+  },
+  {
+    title: 'Juego limpio',
+    items: [
+      'Está prohibido usar hacks, autoclickers, x-ray o cualquier modificación que dé ventaja injusta.',
+      'No se permite aprovechar bugs ni duplicar objetos. Si encuentras uno, avisa al staff.',
+      'No intentes evadir una sanción con otra cuenta.',
+    ],
+  },
+  {
+    title: 'Construcciones y protecciones',
+    items: [
+      'El grifeo está prohibido: no destruyas ni modifiques construcciones ajenas sin permiso.',
+      'Reclama tus terrenos con el sistema de protecciones y respeta los de los demás.',
+      'Las construcciones ofensivas o que causen lag pueden ser retiradas por el staff.',
+    ],
+  },
+  {
+    title: 'Economía',
+    items: [
+      'Las estafas en tiendas y mercados están prohibidas y se sancionan.',
+      'No se permite comprar o vender objetos, rangos o cuentas por dinero real fuera de la tienda oficial.',
+    ],
+  },
+  {
+    title: 'Publicidad y cuentas',
+    items: [
+      'No se permite hacer publicidad de otros servidores, canales o webs.',
+      'No compartas datos personales tuyos ni de otros jugadores.',
+      'Eres responsable de tu cuenta: no la prestes ni compartas tu contraseña.',
+    ],
+  },
+  {
+    title: 'Staff y sanciones',
+    items: [
+      'Las decisiones del staff se respetan. Si no estás de acuerdo, discútelo con calma en el Discord.',
+      'Las sanciones dependen de la gravedad y de si hay reincidencia: pueden ir desde un aviso hasta un baneo permanente.',
+      'El staff puede sancionar conductas no recogidas aquí si perjudican al servidor o a la comunidad.',
+    ],
+  },
+]

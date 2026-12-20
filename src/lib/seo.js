@@ -19,10 +19,15 @@ export const PAGES = {
     title: 'Minearte Survival - Legal e info',
     description: 'Condiciones de compra, entrega, reembolsos y tratamiento de datos de Minearte Survival.',
   },
+  reglas: {
+    path: '/reglas/',
+    title: 'Minearte Survival - Reglas',
+    description: 'Reglas de Minearte Survival: respeto, juego limpio, protecciones, economía y sanciones.',
+  },
   postulaciones: {
     path: '/postulaciones/',
     title: 'Minearte Survival - Postulaciones de staff',
-    description: '¿Quieres formar parte del staff de Minearte Survival? Envía tu postulación para entrar como Helper.',
+    description: '¿Quieres formar parte del staff de Minearte Survival? Envía tu postulación para entrar como Ayudante.',
   },
 }
 

@@ -180,7 +180,7 @@ export default function ApplyPage() {
       <div className="mx-auto max-w-3xl">
         <SectionTitle
           title="Postulaciones de staff"
-          subtitle="¿Quieres ayudar a cuidar Minearte? Todo el staff empieza como Helper: echas una mano a los jugadores y aprendes con el equipo."
+          subtitle="¿Quieres ayudar a cuidar Minearte? Todo el staff empieza como Ayudante: echas una mano a los jugadores y aprendes con el equipo."
         />
 
         {state === 'sent' ? (
