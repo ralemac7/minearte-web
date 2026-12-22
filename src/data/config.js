@@ -106,53 +106,45 @@ export const RANKS = [
 
 
 // Reglas del servidor (página /reglas/). Cada bloque es una categoría con su lista de normas.
-// Son de ejemplo: edita aquí los textos y se actualiza la página.
+// Son las mismas que se muestran dentro del juego.
 export const RULES = [
   {
-    title: 'Respeto',
+    title: 'Chat',
     items: [
-      'Trata a todos los jugadores y al staff con respeto. Los insultos, las burlas y el acoso no se toleran.',
-      'No se permite la discriminación de ningún tipo ni los mensajes de odio.',
-      'Evita el spam, las mayúsculas excesivas y el flood en el chat.',
+      'Respeta a todos: sin insultos, acoso ni discriminación.',
+      'Sin spam, flood, abuso de mayúsculas ni publicidad.',
+      'No compartas datos personales tuyos ni de otros.',
     ],
   },
   {
     title: 'Juego limpio',
     items: [
-      'Está prohibido usar hacks, autoclickers, x-ray o cualquier modificación que dé ventaja injusta.',
-      'No se permite aprovechar bugs ni duplicar objetos. Si encuentras uno, avisa al staff.',
-      'No intentes evadir una sanción con otra cuenta.',
+      'Prohibidos hacks, x-ray, autoclicker y macros.',
+      'Si encuentras un bug o dupe, repórtalo y no lo uses.',
+      'Una cuenta por persona: nada de multicuentas.',
     ],
   },
   {
-    title: 'Construcciones y protecciones',
+    title: 'Convivencia',
     items: [
-      'El grifeo está prohibido: no destruyas ni modifiques construcciones ajenas sin permiso.',
-      'Reclama tus terrenos con el sistema de protecciones y respeta los de los demás.',
-      'Las construcciones ofensivas o que causen lag pueden ser retiradas por el staff.',
+      'Prohibido el griefing y el robo, aunque no haya protección.',
+      'No construyas pegado a otros jugadores sin su permiso.',
+      'Nada de construcciones ofensivas ni máquinas de lag.',
+      'Prohibidas las trampas con /tpa y matar en bucle.',
     ],
   },
   {
     title: 'Economía',
     items: [
-      'Las estafas en tiendas y mercados están prohibidas y se sancionan.',
-      'No se permite comprar o vender objetos, rangos o cuentas por dinero real fuera de la tienda oficial.',
+      'Prohibido estafar en /trade, /ah o tiendas de cofre.',
+      'No vendas cuentas ni objetos por dinero real.',
     ],
   },
   {
-    title: 'Publicidad y cuentas',
+    title: 'Staff',
     items: [
-      'No se permite hacer publicidad de otros servidores, canales o webs.',
-      'No compartas datos personales tuyos ni de otros jugadores.',
-      'Eres responsable de tu cuenta: no la prestes ni compartas tu contraseña.',
-    ],
-  },
-  {
-    title: 'Staff y sanciones',
-    items: [
-      'Las decisiones del staff se respetan. Si no estás de acuerdo, discútelo con calma en el Discord.',
-      'Las sanciones dependen de la gravedad y de si hay reincidencia: pueden ir desde un aviso hasta un baneo permanente.',
-      'El staff puede sancionar conductas no recogidas aquí si perjudican al servidor o a la comunidad.',
+      'Haz caso al staff y no te hagas pasar por él.',
+      'Evadir una sanción con otra cuenta es baneo permanente.',
     ],
   },
 ]
