@@ -60,4 +60,26 @@ for (const [page, file, prerender] of jobs) {
   console.log(`prerender ${page} -> ${file}${prerender ? '' : ' (solo metadatos)'}`)
 }
 
+// direcciones alternativas: GitHub Pages no tiene redirecciones, así que se sirve una página que reenvía
+const redirects = [['normas', '/reglas/']]
+for (const [from, to] of redirects) {
+  mkdirSync(`dist/${from}`, { recursive: true })
+  writeFileSync(
+    `dist/${from}/index.html`,
+    `<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirigiendo…</title>
+    <link rel="canonical" href="${SITE}${to}" />
+    <script>location.replace('${to}' + location.hash)</script>
+    <meta http-equiv="refresh" content="0; url=${to}" />
+  </head>
+  <body><a href="${to}">Ir a ${to}</a></body>
+</html>
+`,
+  )
+  console.log(`redirección /${from}/ -> ${to}`)
+}
+
 rmSync('dist-ssr', { recursive: true, force: true })
