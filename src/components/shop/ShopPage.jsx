@@ -102,10 +102,10 @@ export default function ShopPage() {
           <div className="flex min-h-[calc(100svh-11rem)] flex-col items-center justify-center text-center">
             <img src="/logo.webp" alt="" className="h-44 w-44 object-contain sm:h-56 sm:w-56" />
             <h1 className="mt-6 text-4xl uppercase text-humo-50 sm:text-5xl">
-              Tienda en <span className="text-naranja-400">mantenimiento</span>
+              Disponible <span className="text-naranja-400">próximamente</span>
             </h1>
             <p className="mt-3 max-w-md text-lg text-humo-300">
-              Estamos preparando la tienda. Volvemos pronto; los avisos salen en Discord.
+              Estamos preparando la tienda. Los avisos salen en Discord.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a href={SERVER.discord} target="_blank" rel="noopener noreferrer" className="btn-principal">
