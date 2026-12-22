@@ -2,6 +2,9 @@ import { RANKS, SERVER } from '../data/config'
 import { SectionTitle } from './Features'
 import TwitchIcon from './TwitchIcon'
 
+// con la tienda cerrada, sus botones salen desactivados
+const SHOP_CLOSED = import.meta.env.VITE_SHOP_MAINTENANCE === 'true'
+
 const HOW = {
   vote: { url: () => SERVER.voteUrl, cta: 'Votar en 40servidoresmc' },
   twitch: { url: () => SERVER.twitchUrl, cta: 'Suscribirme en Twitch', short: 'Suscribirse', icon: TwitchIcon },
@@ -37,15 +40,23 @@ export default function Ranks() {
                   <p className="font-bold text-humo-50">{r.howTitle}</p>
                   <p className="mt-1 text-humo-300">{r.howText}</p>
 
-                  <ul className="my-5 flex-1 list-[square] space-y-1 pl-5 text-humo-300 marker:text-naranja-400">
-                    {r.perks.map((p) => (
-                      <li key={p}>{p}</li>
-                    ))}
-                  </ul>
+                  {r.perks.length > 0 ? (
+                    <ul className="my-5 flex-1 list-[square] space-y-1 pl-5 text-humo-300 marker:text-naranja-400">
+                      {r.perks.map((p) => (
+                        <li key={p}>{p}</li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="my-5 flex-1 text-humo-400">Ventajas disponibles próximamente...</p>
+                  )}
 
                   {/* una sola fila: con dos botones, cada uno ocupa la mitad */}
                   <div className="flex gap-3">
-                    {url && (
+                    {url && r.how === 'shop' && SHOP_CLOSED ? (
+                      <button type="button" disabled className="btn-secundario flex-1 cursor-not-allowed !px-2 text-center opacity-50 hover:!text-humo-50">
+                        Próximamente
+                      </button>
+                    ) : url && (
                       <a
                         href={url}
                         target={url.startsWith('/') ? undefined : '_blank'}

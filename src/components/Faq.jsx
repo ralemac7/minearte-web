@@ -43,7 +43,17 @@ export default function Faq() {
                       transition={{ duration: 0.2 }}
                       className="overflow-hidden"
                     >
-                      <p className="max-w-2xl pb-6 leading-relaxed text-humo-300">{item.a}</p>
+                      <p className="max-w-2xl pb-6 leading-relaxed text-humo-300">
+                        {item.a}
+                        {item.link && (
+                          <>
+                            {' '}
+                            <a href={item.link.href} className="font-bold text-naranja-400 underline underline-offset-4 hover:text-naranja-300">
+                              {item.link.label}
+                            </a>
+                          </>
+                        )}
+                      </p>
                     </motion.div>
                   )}
                 </AnimatePresence>

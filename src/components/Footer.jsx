@@ -12,7 +12,7 @@ export default function Footer() {
             </span>
           </div>
           <p className="mt-3 max-w-xs text-sm text-humo-300">
-            Survival Custom para Java y Bedrock en la versión {SERVER.version}.
+            Survival Custom para Java y Bedrock.
           </p>
         </div>
 

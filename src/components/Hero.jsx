@@ -60,7 +60,7 @@ export default function Hero() {
               </span>
             </button>
             <p className="mt-2 text-sm text-humo-100 [text-shadow:0_1px_8px_rgba(0,0,0,0.8)]">
-              Java y Bedrock (puerto {SERVER.bedrockPort}) · versión {SERVER.version}
+              Java y Bedrock (puerto {SERVER.bedrockPort})
             </p>
           </div>
 
