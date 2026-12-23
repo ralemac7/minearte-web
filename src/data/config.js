@@ -84,7 +84,15 @@ export const RANKS = [
     how: 'vote',
     howTitle: 'Se consigue votando',
     howText: 'Vota al servidor en 40servidoresmc y consigue el rango VIP.',
-    perks: [], // vacío = "disponibles próximamente"
+    // si la lista queda vacía, la tarjeta pone "disponibles próximamente"
+    perks: [
+      'Prefijo VIP',
+      '5 homes y 4 protecciones',
+      '2 trabajos y 2 filas de mochila',
+      '10 objetos en subasta a la vez',
+      '/workbench y /back',
+      'Kit común cada 7 días',
+    ],
   },
   {
     name: 'Arte',
@@ -92,7 +100,14 @@ export const RANKS = [
     also: 'twitch',
     howTitle: 'En la tienda o con tu suscripción',
     howText: 'Cómpralo en la tienda o consíguelo suscribiéndote al canal de Twitch.',
-    perks: [], // vacío = "disponibles próximamente"
+    perks: [
+      'Prefijo Arte y colores en el chat',
+      '7 homes y 5 protecciones',
+      '3 trabajos y 3 filas de mochila',
+      '15 objetos en subasta a la vez',
+      '/enderchest, /rename, /bottle y /back al morir',
+      'Recoge spawners con toque de seda',
+    ],
   },
   {
     name: 'Arte+',
@@ -100,7 +115,14 @@ export const RANKS = [
     howTitle: 'Disponible en la tienda',
     howText: 'Consigue el rango Arte+ en la tienda del servidor.',
     featured: true,
-    perks: [], // vacío = "disponibles próximamente"
+    perks: [
+      'Todo lo de Arte, con prefijo Arte+',
+      '10 homes y 6 protecciones',
+      '4 trabajos y 4 filas de mochila',
+      '20 objetos en subasta a la vez',
+      '/anvil y /rtp cada 5 minutos',
+      'Recupera recompensas diarias perdidas',
+    ],
   },
 ]
 
