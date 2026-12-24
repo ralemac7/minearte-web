@@ -61,7 +61,14 @@ for (const [page, file, prerender] of jobs) {
 }
 
 // direcciones alternativas: GitHub Pages no tiene redirecciones, así que se sirve una página que reenvía
-const redirects = [['normas', '/reglas/']]
+const redirects = [
+  ['normas', '/reglas/'],
+  ['discord', 'https://discord.minearte.net'],
+  ['instagram', 'https://www.instagram.com/mineartesurv/'],
+  ['tiktok', 'https://www.tiktok.com/@minearte.net'],
+  ['youtube', 'https://youtube.com/@mineartesurv'],
+  ['votar', 'https://www.40servidoresmc.es/minearte-survival/votar'],
+]
 for (const [from, to] of redirects) {
   mkdirSync(`dist/${from}`, { recursive: true })
   writeFileSync(
@@ -71,7 +78,7 @@ for (const [from, to] of redirects) {
   <head>
     <meta charset="UTF-8" />
     <title>Redirigiendo…</title>
-    <link rel="canonical" href="${SITE}${to}" />
+    <link rel="canonical" href="${new URL(to, SITE).href}" />
     <script>location.replace('${to}' + location.hash)</script>
     <meta http-equiv="refresh" content="0; url=${to}" />
   </head>
