@@ -67,7 +67,8 @@ const redirects = [
   ['instagram', 'https://www.instagram.com/mineartesurv/'],
   ['tiktok', 'https://www.tiktok.com/@minearte.net'],
   ['youtube', 'https://youtube.com/@mineartesurv'],
-  ['votar', 'https://www.40servidoresmc.es/minearte-survival/votar'],
+  ['x', 'https://x.com/MinearteSurv'],
+  ['votar','https://www.40servidoresmc.es/minearte-survival/votar'],
 ]
 for (const [from, to] of redirects) {
   mkdirSync(`dist/${from}`, { recursive: true })
