@@ -9,6 +9,10 @@ export const SERVER = {
   voteUrl: 'https://www.40servidoresmc.es/minearte-survival/votar',
   twitchUrl: 'https://www.twitch.tv/petecuh', // canal de Twitch
   shopUrl: '/tienda/',
+  instagramUrl: 'https://www.instagram.com/mineartesurv/',
+  tiktokUrl: 'https://www.tiktok.com/@minearte.net',
+  youtubeUrl: 'https://youtube.com/@mineartesurv',
+  xUrl: 'https://x.com/MinearteSurv',
   email: 'contacto.minearte@gmail.com',
   statusApi: 'https://api.mcsrvstat.us/2/mc.minearte.net',
 }

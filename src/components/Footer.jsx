@@ -1,4 +1,5 @@
 import { NAV_LINKS, SERVER } from '../data/config'
+import SocialLinks from './SocialLinks'
 
 export default function Footer() {
   return (
@@ -33,11 +34,6 @@ export default function Footer() {
           <h4 className="mb-3 text-lg text-humo-50">Comunidad</h4>
           <ul className="space-y-2 text-sm text-humo-300">
             <li>
-              <a href={SERVER.discord} target="_blank" rel="noopener noreferrer" className="transition hover:text-naranja-300">
-                Discord
-              </a>
-            </li>
-            <li>
               <a href="/postulaciones/" className="transition hover:text-naranja-300">
                 Postulaciones de staff
               </a>
@@ -49,14 +45,8 @@ export default function Footer() {
                 </a>
               </li>
             )}
-            {SERVER.twitchUrl && (
-              <li>
-                <a href={SERVER.twitchUrl} target="_blank" rel="noopener noreferrer" className="transition hover:text-naranja-300">
-                  Twitch
-                </a>
-              </li>
-            )}
           </ul>
+          <SocialLinks />
         </div>
       </div>
 
