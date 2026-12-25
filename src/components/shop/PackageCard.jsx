@@ -68,7 +68,7 @@ export default function PackageCard({ pkg, inCart, busy, onAdd }) {
         aria-label={pkg.name}
         // pulsar fuera del contenido cierra la ventana
         onClick={(e) => e.target === dialog.current && close()}
-        className={`${long ? 'w-[min(94vw,64rem)] max-h-[96vh]' : 'w-[min(92vw,34rem)]'} border-b-4 border-naranja-400 bg-carbon-800 p-0 text-humo-200 backdrop:bg-black/75`}
+        className={`${long ? 'w-[min(94vw,76rem)] max-h-[96vh]' : 'w-[min(92vw,34rem)]'} border-b-4 border-naranja-400 bg-carbon-800 p-0 text-humo-200 backdrop:bg-black/75`}
       >
         <form onSubmit={submit}>
           {!long && <Picture pkg={pkg} className="h-48 w-full" />}
@@ -82,7 +82,11 @@ export default function PackageCard({ pkg, inCart, busy, onAdd }) {
               </div>
             </div>
             <div
-              className={`${long ? 'md:columns-2 md:gap-10 [&>h4]:break-after-avoid [&>h4+p]:break-inside-avoid [&>p:first-child]:[column-span:all] [&>p:has(img)]:[column-span:all] leading-snug' : 'leading-relaxed'} mt-4 space-y-2 break-words text-humo-300 [&_a]:underline [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:list-[square] [&_ul]:pl-5 [&_ul]:marker:text-naranja-400`}
+              className={`${
+                long
+                  ? 'md:columns-2 md:gap-10 xl:columns-3 [&>h4]:mb-1 [&>h4]:break-after-avoid [&>h4]:text-base [&>h4]:text-humo-50 [&>h4+p]:break-inside-avoid [&>p]:mb-4 [&>p:first-child]:[column-span:all] [&>p:has(img)]:[column-span:all]'
+                  : 'space-y-2'
+              } mt-4 break-words leading-relaxed text-humo-300 [&_a]:underline [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:list-[square] [&_ul]:pl-5 [&_ul]:marker:text-naranja-400`}
               dangerouslySetInnerHTML={{ __html: html }}
             />
 
