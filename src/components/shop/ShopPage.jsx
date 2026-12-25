@@ -31,6 +31,7 @@ export default function ShopPage() {
   const [paying, setPaying] = useState(false)
   const [selected, setSelected] = useState(null) // sección elegida
   const [asking, setAsking] = useState(false) // popup de login
+  const [opened, setOpened] = useState({}) // categorías desplegadas
 
   const load = () => {
     setLoadError('')
@@ -172,16 +173,35 @@ export default function ShopPage() {
                 </button>
                 {menu.map((group) =>
                   group.children.length ? (
-                    // categoría de Tebex con subcategorías: su nombre arriba y las secciones dentro
+                    // categoría de Tebex con subcategorías: desplegable
                     <div key={group.id} className="flex flex-col gap-3">
-                      {group.packages?.length ? (
-                        sectionButton(group)
-                      ) : (
-                        <p className="mt-2 font-display text-lg font-black uppercase text-humo-50">{group.name}</p>
+                      <button
+                        type="button"
+                        onClick={() => setOpened({ ...opened, [group.id]: !opened[group.id] })}
+                        aria-expanded={!!opened[group.id]}
+                        className="btn-secundario w-full !justify-between text-left !py-4 text-lg"
+                      >
+                        {group.name}
+                        <svg
+                          aria-hidden
+                          width="20"
+                          height="20"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="3"
+                          className={`transition-transform ${opened[group.id] ? 'rotate-180' : ''}`}
+                        >
+                          <path d="m6 9 6 6 6-6" />
+                        </svg>
+                      </button>
+                      {opened[group.id] && (
+                        <div className="flex flex-col gap-3 border-l-4 border-carbon-700 pl-3">
+                          {/* si la categoría tiene paquetes propios, también se puede elegir */}
+                          {group.packages?.length > 0 && sectionButton(group)}
+                          {group.children.map(sectionButton)}
+                        </div>
                       )}
-                      <div className="flex flex-col gap-3 border-l-4 border-carbon-700 pl-3">
-                        {group.children.map(sectionButton)}
-                      </div>
                     </div>
                   ) : (
                     sectionButton(group)
