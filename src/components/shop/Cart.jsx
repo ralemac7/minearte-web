@@ -4,8 +4,8 @@ export default function Cart({ basket, busy, onRemove, onCheckout }) {
   const items = basket?.packages ?? []
 
   return (
-    <aside className="border-b-4 border-black bg-carbon-800 p-5">
-      <h3 className="text-2xl text-humo-50">Tu carrito</h3>
+    <aside className="border-b-4 border-black bg-carbon-800 p-4">
+      <h3 className="text-xl text-humo-50">Tu carrito</h3>
 
       {items.length === 0 ? (
         <p className="mt-3 text-humo-300">Todavía no has añadido nada.</p>
@@ -32,7 +32,7 @@ export default function Cart({ basket, busy, onRemove, onCheckout }) {
         </ul>
       )}
 
-      <p className="mt-4 flex justify-between text-xl font-bold text-humo-50">
+      <p className="mt-3 flex justify-between text-xl font-bold text-humo-50">
         <span>Total</span>
         <span>{price(basket?.total_price, basket?.currency)}</span>
       </p>
@@ -40,7 +40,7 @@ export default function Cart({ basket, busy, onRemove, onCheckout }) {
         type="button"
         onClick={onCheckout}
         disabled={items.length === 0 || busy !== null}
-        className="btn-principal mt-4 w-full disabled:opacity-60"
+        className="btn-principal mt-3 w-full disabled:opacity-60"
       >
         Pagar
       </button>

@@ -93,7 +93,7 @@ export default function ShopPage() {
       type="button"
       onClick={() => choose(category.id)}
       aria-pressed={current?.id === category.id}
-      className={`${current?.id === category.id ? 'btn-principal' : 'btn-secundario'} w-full !justify-start text-left !py-4 text-lg`}
+      className={`${current?.id === category.id ? 'btn-principal' : 'btn-secundario'} w-full !justify-start text-left !py-3 text-lg`}
     >
       {category.name}
     </button>
@@ -156,10 +156,10 @@ export default function ShopPage() {
         {/* secciones a la izquierda; a la derecha la información o los paquetes */}
         {OPEN && !paying && (
           <div className="grid items-start gap-8 lg:h-[calc(100vh-7.5rem)] lg:grid-cols-[17rem_1fr] lg:grid-rows-[100%] lg:gap-16">
-            <aside className="flex flex-col gap-6 lg:h-full lg:overflow-y-auto lg:[scrollbar-width:none]">
+            <aside className="flex flex-col gap-4 lg:h-full lg:overflow-y-auto lg:[scrollbar-width:none]">
               <UserCard username={shop.username} onLogin={() => setAsking(true)} onLogout={shop.logout} />
 
-              <nav aria-label="Secciones de la tienda" className="flex flex-col gap-3">
+              <nav aria-label="Secciones de la tienda" className="flex flex-col gap-2 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:[scrollbar-width:none]">
                 <button
                   type="button"
                   onClick={() => {
@@ -167,19 +167,19 @@ export default function ShopPage() {
                     setSelected(null)
                   }}
                   aria-pressed={!current}
-                  className={`${!current ? 'btn-secundario !border-naranja-400 !text-naranja-300' : 'btn-secundario'} w-full !justify-start text-left !py-4 text-lg`}
+                  className={`${!current ? 'btn-secundario !border-naranja-400 !text-naranja-300' : 'btn-secundario'} w-full !justify-start text-left !py-3 text-lg`}
                 >
                   Bienvenida
                 </button>
                 {menu.map((group) =>
                   group.children.length ? (
                     // categoría de Tebex con subcategorías: desplegable
-                    <div key={group.id} className="flex flex-col gap-3">
+                    <div key={group.id} className="flex flex-col gap-2">
                       <button
                         type="button"
                         onClick={() => setOpened({ ...opened, [group.id]: !opened[group.id] })}
                         aria-expanded={!!opened[group.id]}
-                        className="btn-secundario w-full !justify-between text-left !py-4 text-lg"
+                        className="btn-secundario w-full !justify-between text-left !py-3 text-lg"
                       >
                         {group.name}
                         <svg
@@ -196,7 +196,7 @@ export default function ShopPage() {
                         </svg>
                       </button>
                       {opened[group.id] && (
-                        <div className="flex flex-col gap-3 border-l-4 border-carbon-700 pl-3">
+                        <div className="flex flex-col gap-2 border-l-4 border-carbon-700 pl-3">
                           {/* si la categoría tiene paquetes propios, también se puede elegir */}
                           {group.packages?.length > 0 && sectionButton(group)}
                           {group.children.map(sectionButton)}
@@ -210,7 +210,7 @@ export default function ShopPage() {
               </nav>
 
               {shop.username && (
-                <div className="lg:mt-auto">
+                <div className="lg:shrink-0">
                 <Cart
                   basket={shop.basket}
                   busy={shop.busy}

@@ -3,7 +3,7 @@ export default function UserCard({ username, onLogin, onLogout }) {
   const head = username ? encodeURIComponent(username) : 'MHF_Question'
 
   return (
-    <div className="border-b-4 border-black bg-carbon-800 p-5">
+    <div className="border-b-4 border-black bg-carbon-800 p-4">
       <div className="flex items-center gap-3">
         <img src={`https://mc-heads.net/avatar/${head}/40`} alt="" width="40" height="40" />
         <p className="min-w-0 text-humo-300">
@@ -14,7 +14,7 @@ export default function UserCard({ username, onLogin, onLogout }) {
       <button
         type="button"
         onClick={username ? onLogout : onLogin}
-        className={`${username ? 'btn-secundario' : 'btn-principal'} mt-4 w-full !py-2 text-sm`}
+        className={`${username ? 'btn-secundario' : 'btn-principal'} mt-3 w-full !py-2 text-sm`}
       >
         {username ? 'Cambiar de usuario' : 'Identificarse'}
       </button>
