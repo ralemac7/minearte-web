@@ -22,10 +22,15 @@ export default function PackageCard({ pkg, inCart, busy, onAdd }) {
   const [values, setValues] = useState({})
   const html = useMemo(() => cleanHtml(pkg.description), [pkg.description])
   const variables = pkg.variables ?? []
+  // con apartados (títulos en la descripción) la ventana se ensancha y el texto va en dos columnas
+  const long = html.includes('<h4')
   const locked = inCart && pkg.disable_quantity
   const label = busy === pkg.id ? 'Añadiendo…' : locked ? 'En el carrito' : 'Añadir al carrito'
 
-  const open = () => dialog.current.showModal()
+  const open = () => {
+    dialog.current.showModal()
+    dialog.current.scrollTop = 0 // el foco cae en el botón de abajo y la abría desplazada
+  }
   const close = () => dialog.current.close()
 
   const submit = (event) => {
@@ -63,15 +68,21 @@ export default function PackageCard({ pkg, inCart, busy, onAdd }) {
         aria-label={pkg.name}
         // pulsar fuera del contenido cierra la ventana
         onClick={(e) => e.target === dialog.current && close()}
-        className="w-[min(92vw,34rem)] border-b-4 border-naranja-400 bg-carbon-800 p-0 text-humo-200 backdrop:bg-black/75"
+        className={`${long ? 'w-[min(94vw,64rem)] max-h-[96vh]' : 'w-[min(92vw,34rem)]'} border-b-4 border-naranja-400 bg-carbon-800 p-0 text-humo-200 backdrop:bg-black/75`}
       >
         <form onSubmit={submit}>
-          <Picture pkg={pkg} className="h-48 w-full" />
-          <div className="p-6">
-            <h3 className="text-3xl text-humo-50">{pkg.name}</h3>
-            <p className="mt-1 text-2xl font-bold text-naranja-400">{price(pkg.total_price, pkg.currency)}</p>
+          {!long && <Picture pkg={pkg} className="h-48 w-full" />}
+          <div className={long ? 'p-5' : 'p-6'}>
+            {/* en la ventana ancha la imagen va junto al nombre para ahorrar altura */}
+            <div className="flex items-center gap-4">
+              {long && <Picture pkg={pkg} className="h-20 w-20 shrink-0 [&>img]:!p-2" />}
+              <div>
+                <h3 className="text-3xl text-humo-50">{pkg.name}</h3>
+                <p className="mt-1 text-2xl font-bold text-naranja-400">{price(pkg.total_price, pkg.currency)}</p>
+              </div>
+            </div>
             <div
-              className="mt-4 space-y-2 break-words leading-relaxed text-humo-300 [&_a]:underline [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:list-[square] [&_ul]:pl-5 [&_ul]:marker:text-naranja-400"
+              className={`${long ? 'md:columns-2 md:gap-10 [&>h4]:break-after-avoid [&>h4+p]:break-inside-avoid [&>p:first-child]:[column-span:all] [&>p:has(img)]:[column-span:all] leading-snug' : 'leading-relaxed'} mt-4 space-y-2 break-words text-humo-300 [&_a]:underline [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:list-[square] [&_ul]:pl-5 [&_ul]:marker:text-naranja-400`}
               dangerouslySetInnerHTML={{ __html: html }}
             />
 
@@ -98,7 +109,7 @@ export default function PackageCard({ pkg, inCart, busy, onAdd }) {
               </label>
             ))}
 
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <div className={`${long ? 'mt-4' : 'mt-6'} flex flex-col gap-3 sm:flex-row`}>
               <button type="submit" disabled={busy === pkg.id || locked} className="btn-principal flex-1 disabled:opacity-60">
                 {label}
               </button>

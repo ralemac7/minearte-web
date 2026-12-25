@@ -68,6 +68,14 @@ export default function ShopPage() {
   const inCart = new Set(shop.basket?.packages?.map((p) => p.id))
   const visible = (categories ?? []).filter((c) => c.packages?.length)
 
+  // Tebex devuelve las subcategorías sueltas, con su `parent`: aquí se agrupan bajo él
+  const byOrder = (x, y) => x.order - y.order
+  const menu = (categories ?? [])
+    .filter((c) => !c.parent)
+    .map((c) => ({ ...c, children: visible.filter((v) => v.parent?.id === c.id).sort(byOrder) }))
+    .filter((c) => c.packages?.length || c.children.length)
+    .sort(byOrder)
+
   // sin sección elegida se muestra la información de la tienda
   const current = shop.username ? visible.find((c) => c.id === selected) : null
 
@@ -77,6 +85,18 @@ export default function ShopPage() {
     setResult(null)
     if (!shop.username) setAsking(true)
   }
+
+  const sectionButton = (category) => (
+    <button
+      key={category.id}
+      type="button"
+      onClick={() => choose(category.id)}
+      aria-pressed={current?.id === category.id}
+      className={`${current?.id === category.id ? 'btn-principal' : 'btn-secundario'} w-full !justify-start text-left !py-4 text-lg`}
+    >
+      {category.name}
+    </button>
+  )
 
   return (
     <>
@@ -150,17 +170,23 @@ export default function ShopPage() {
                 >
                   Bienvenida
                 </button>
-                {visible.map((category) => (
-                  <button
-                    key={category.id}
-                    type="button"
-                    onClick={() => choose(category.id)}
-                    aria-pressed={current?.id === category.id}
-                    className={`${current?.id === category.id ? 'btn-principal' : 'btn-secundario'} w-full !justify-start text-left !py-4 text-lg`}
-                  >
-                    {category.name}
-                  </button>
-                ))}
+                {menu.map((group) =>
+                  group.children.length ? (
+                    // categoría de Tebex con subcategorías: su nombre arriba y las secciones dentro
+                    <div key={group.id} className="flex flex-col gap-3">
+                      {group.packages?.length ? (
+                        sectionButton(group)
+                      ) : (
+                        <p className="mt-2 font-display text-lg font-black uppercase text-humo-50">{group.name}</p>
+                      )}
+                      <div className="flex flex-col gap-3 border-l-4 border-carbon-700 pl-3">
+                        {group.children.map(sectionButton)}
+                      </div>
+                    </div>
+                  ) : (
+                    sectionButton(group)
+                  ),
+                )}
               </nav>
 
               {shop.username && (
