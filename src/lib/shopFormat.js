@@ -29,5 +29,11 @@ export function cleanHtml(html = '') {
       el.setAttribute('rel', 'noopener noreferrer')
     }
   })
+  // en el editor de Tebex cada cual usa un nivel de título distinto: todos se tratan igual
+  doc.body.querySelectorAll('h1,h2,h3').forEach((el) => {
+    const h4 = doc.createElement('h4')
+    h4.append(...el.childNodes)
+    el.replaceWith(h4)
+  })
   return doc.body.innerHTML
 }
