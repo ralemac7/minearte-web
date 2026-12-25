@@ -155,8 +155,9 @@ export default function ShopPage() {
 
         {/* secciones a la izquierda; a la derecha la información o los paquetes */}
         {OPEN && !paying && (
-          <div className="grid items-start gap-8 lg:h-[calc(100vh-7.5rem)] lg:grid-cols-[17rem_1fr] lg:grid-rows-[100%] lg:gap-16">
-            <aside className="flex flex-col gap-4 lg:h-full lg:overflow-y-auto lg:[scrollbar-width:none]">
+          <div className="grid items-start gap-6 lg:h-[calc(100vh-7.5rem)] lg:grid-cols-[17rem_1fr] lg:grid-rows-[100%] lg:gap-16">
+            {/* en móvil la columna se deshace (contents) para poder mandar el carrito al final */}
+            <aside className="contents lg:flex lg:flex-col lg:gap-4 lg:h-full lg:overflow-y-auto lg:[scrollbar-width:none]">
               <UserCard username={shop.username} onLogin={() => setAsking(true)} onLogout={shop.logout} />
 
               <nav aria-label="Secciones de la tienda" className="flex flex-col gap-2 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:[scrollbar-width:none]">
@@ -210,7 +211,7 @@ export default function ShopPage() {
               </nav>
 
               {shop.username && (
-                <div className="lg:shrink-0">
+                <div className="order-last lg:order-none lg:shrink-0">
                 <Cart
                   basket={shop.basket}
                   busy={shop.busy}
