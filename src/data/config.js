@@ -124,7 +124,7 @@ export const RANKS = [
       '10 homes y 6 protecciones',
       '4 trabajos y 4 filas de mochila',
       '20 objetos en subasta a la vez',
-      '/anvil cada 5 minutos y /rtp cada 2',
+      '/anvil y /rtp (espera de 2 minutos)',
       'Recupera recompensas diarias perdidas',
     ],
   },
