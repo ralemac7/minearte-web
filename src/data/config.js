@@ -123,7 +123,6 @@ export const RANKS = [
     featured: true,
     perks: [
       'Todo lo de Arte, con prefijo Arte+',
-      'Tags de banderas de 21 países para el chat y el tab',
       '10 homes y 6 protecciones',
       '4 trabajos y 4 filas de mochila',
       '20 objetos en subasta a la vez',
