@@ -1,5 +1,6 @@
 # Worker de postulaciones de staff (Cloudflare Workers, plan gratuito)
 # Secretos (no van aquí): npx wrangler secret put DISCORD_WEBHOOK  /  npx wrangler secret put TURNSTILE_SECRET
+# Meta y mayor donador de la tienda: npx wrangler secret put TEBEX_SECRET  /  npx wrangler secret put META_MENSUAL
 name = "minearte-postulaciones"
 main = "src/index.js"
 account_id = "3705d9c57d0e6d50284bfe9ba1b5232a"

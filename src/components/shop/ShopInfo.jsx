@@ -1,4 +1,5 @@
 import { SERVER } from '../../data/config'
+import ShopStats from './ShopStats'
 
 const LINK = 'underline underline-offset-4 hover:text-naranja-300'
 
@@ -56,6 +57,8 @@ export default function ShopInfo() {
           mejorándolo.
         </p>
       </div>
+
+      <ShopStats />
 
       <div className="mt-10 divide-y divide-carbon-700 border-y border-carbon-700">
         {BLOCKS.map((block) => (

@@ -70,9 +70,13 @@ const SECTIONS = [
           identificador de tu carrito; se borran al pulsar «Cambiar de usuario» o al limpiar los datos del navegador.
         </p>
         <p>
+          La tienda muestra en público el nombre de usuario de quien más ha aportado en el mes, sin indicar cuánto. Si no
+          quieres aparecer, escríbenos al correo de contacto.
+        </p>
+        <p>
           La web usa servicios externos que reciben datos técnicos como tu dirección IP: GitHub Pages (alojamiento),
           Google Fonts (tipografía), mcsrvstat.us (jugadores conectados), mc-heads.net (imagen de tu personaje), Tebex
-          (tienda y pago, que puede usar sus propias cookies) y Cloudflare (formulario de postulaciones).
+          (tienda y pago, que puede usar sus propias cookies) y Cloudflare (formulario de postulaciones y meta de la tienda).
         </p>
         <p>
           Puedes pedir acceder, corregir o borrar tus datos en el correo de contacto, y reclamar ante la{' '}

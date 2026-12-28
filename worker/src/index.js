@@ -1,6 +1,8 @@
 // Recibe las postulaciones de staff de la web y las reenvía a un canal privado de Discord.
 // La URL del webhook y la clave de Turnstile son secretos del Worker: nunca llegan al navegador.
 
+import { shopStats } from './tienda.js'
+
 const FIELDS = {
   name: { label: 'Presentación', min: 2, max: 500 },
   minecraft: { label: 'Nick de Minecraft', min: 3, max: 32, inline: true },
@@ -23,7 +25,7 @@ function cors(request, env) {
   if (!allowed.includes(origin)) return null
   return {
     'Access-Control-Allow-Origin': origin,
-    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
     'Access-Control-Max-Age': '86400',
     Vary: 'Origin',
@@ -81,6 +83,14 @@ export default {
     const headers = cors(request, env)
     if (!headers) return new Response('Origen no permitido', { status: 403 })
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers })
+    if (request.method === 'GET' && new URL(request.url).pathname === '/tienda') {
+      try {
+        return json(await shopStats(env), 200, headers)
+      } catch (err) {
+        console.log('tienda', err.message)
+        return json({ error: 'tebex' }, 502, headers)
+      }
+    }
     if (request.method !== 'POST') return json({ error: 'method' }, 405, headers)
 
     const ip = request.headers.get('CF-Connecting-IP') ?? ''
