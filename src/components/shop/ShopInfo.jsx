@@ -45,6 +45,20 @@ const BLOCKS = [
   },
 ]
 
+function Block({ title, body }) {
+  return (
+    <div className="min-w-0 md:flex-1">
+      <h3 className="text-[32px] leading-tight text-[#ffd54a]">{title}</h3>
+      <p className="mt-3 text-lg leading-relaxed text-humo-300">{body}</p>
+    </div>
+  )
+}
+
+// personajes decorativos de la sección informativa
+function Character({ src }) {
+  return <img src={src} alt="" loading="lazy" className="h-[270px] w-auto shrink-0 md:h-[330px]" />
+}
+
 // Bienvenida e información de la tienda
 export default function ShopInfo() {
   return (
@@ -60,13 +74,20 @@ export default function ShopInfo() {
 
       <ShopStats />
 
-      <div className="mt-10 divide-y divide-carbon-700 border-y border-carbon-700">
-        {BLOCKS.map((block) => (
-          <div key={block.title} className="py-7">
-            <h3 className="text-2xl text-humo-50">{block.title}</h3>
-            <p className="mt-2 max-w-3xl leading-relaxed text-humo-300">{block.body}</p>
-          </div>
-        ))}
+      <div className="mt-14 space-y-14 text-center md:text-left">
+        <section className="flex flex-col items-center gap-6 md:flex-row md:gap-10">
+          <Character src="/tienda/personaje-dudas.webp" />
+          <Block {...BLOCKS[0]} />
+        </section>
+        {/* en móvil el personaje va encima; en escritorio, a la derecha */}
+        <section className="flex flex-col-reverse items-center gap-6 md:flex-row md:justify-between md:gap-10">
+          <Block {...BLOCKS[1]} />
+          <Character src="/tienda/personaje-hijo-y-loro.webp" />
+        </section>
+        <section>
+          <Block {...BLOCKS[2]} />
+          <img src="/tienda/pirata-vagoneta-pagos.webp" alt="" loading="lazy" className="mt-6 w-full max-w-[760px]" />
+        </section>
       </div>
     </div>
   )

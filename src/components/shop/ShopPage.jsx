@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { SERVER } from '../../data/config'
 import DiscordIcon from '../DiscordIcon'
 import { getCategories, TEBEX_TOKEN } from '../../lib/tebex'
@@ -6,7 +6,6 @@ import { useShop } from '../../hooks/useShop'
 import UserCard from './UserCard'
 import ShopInfo from './ShopInfo'
 import LoginDialog from './LoginDialog'
-import { useInnerScroll } from '../../hooks/useInnerScroll'
 import PackageCard from './PackageCard'
 import Cart from './Cart'
 import Checkout from './Checkout'
@@ -23,8 +22,6 @@ const initialResult = () => {
 
 export default function ShopPage() {
   const shop = useShop()
-  const panel = useRef(null) // columna derecha, con su propio scroll en escritorio
-  useInnerScroll(panel)
   const [categories, setCategories] = useState(null)
   const [loadError, setLoadError] = useState('')
   const [result, setResult] = useState(initialResult)
@@ -81,7 +78,7 @@ export default function ShopPage() {
   const current = shop.username ? visible.find((c) => c.id === selected) : null
 
   const choose = (id) => {
-    panel.current?.scrollTo({ top: 0 })
+    window.scrollTo({ top: 0 })
     setSelected(id)
     setResult(null)
     if (!shop.username) setAsking(true)
@@ -155,16 +152,16 @@ export default function ShopPage() {
 
         {/* secciones a la izquierda; a la derecha la información o los paquetes */}
         {OPEN && !paying && (
-          <div className="grid items-start gap-6 lg:h-[calc(100vh-7.5rem)] lg:grid-cols-[17rem_1fr] lg:grid-rows-[100%] lg:gap-16">
+          <div className="grid items-start gap-6 lg:grid-cols-[17rem_1fr] lg:gap-16">
             {/* en móvil la columna se deshace (contents) para poder mandar el carrito al final */}
-            <aside className="contents lg:flex lg:flex-col lg:gap-4 lg:h-full lg:overflow-y-auto lg:[scrollbar-width:none]">
+            <aside className="contents lg:sticky lg:top-24 lg:flex lg:max-h-[calc(100vh-7rem)] lg:flex-col lg:gap-4 lg:overflow-y-auto lg:[scrollbar-width:none]">
               <UserCard username={shop.username} onLogin={() => setAsking(true)} onLogout={shop.logout} />
 
               <nav aria-label="Secciones de la tienda" className="flex flex-col gap-2 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:[scrollbar-width:none]">
                 <button
                   type="button"
                   onClick={() => {
-                    panel.current?.scrollTo({ top: 0 })
+                    window.scrollTo({ top: 0 })
                     setSelected(null)
                   }}
                   aria-pressed={!current}
@@ -226,7 +223,7 @@ export default function ShopPage() {
               )}
             </aside>
 
-            <div ref={panel} className="min-w-0 space-y-8 lg:h-full lg:overflow-y-auto lg:[scrollbar-width:none]">
+            <div className="min-w-0 space-y-8">
               {shop.username && shop.error && (
                 <p role="alert" className="border-l-4 border-lava bg-carbon-800 p-4 text-humo-100">
                   {shop.error}
