@@ -16,12 +16,15 @@ export function cleanHtml(html = '') {
     const href = el.tagName === 'A' ? el.getAttribute('href') : null
     // imágenes de la descripción: solo direcciones https
     const src = el.tagName === 'IMG' ? el.getAttribute('src') : null
+    // de las imágenes se conservan las medidas, para saber si son apaisadas o verticales
+    const size = el.tagName === 'IMG' ? ['width', 'height'].map((n) => [n, el.getAttribute(n)]) : []
     ;[...el.attributes].forEach((attr) => el.removeAttribute(attr.name))
     if (el.tagName === 'IMG') {
       if (!src || !/^https:\/\//i.test(src)) return el.remove()
       el.setAttribute('src', src)
       el.setAttribute('alt', '')
       el.setAttribute('loading', 'lazy')
+      for (const [n, v] of size) if (/^\d+$/.test(v ?? '')) el.setAttribute(n, v)
     }
     if (href && /^https?:\/\//i.test(href)) {
       el.setAttribute('href', href)

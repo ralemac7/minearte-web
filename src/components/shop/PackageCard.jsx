@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
+import { useDescription } from '../../hooks/useDescription'
 import { cleanHtml, price } from '../../lib/shopFormat'
 
 const FIELD =
@@ -24,11 +25,11 @@ export default function PackageCard({ pkg, inCart, busy, onAdd }) {
   const variables = pkg.variables ?? []
   // con apartados (títulos en la descripción) la ventana se ensancha y el texto va en dos columnas
   const sections = html.includes('<h4')
-  // imágenes a la izquierda y texto a la derecha: si no hay apartados, o si hay varias imágenes (ocupan demasiado a lo ancho)
-  const found = html.match(/<p>\s*(?:<img[^>]*>\s*)+<\/p>/g) ?? []
-  const pictures = !sections || found.join('').split('<img').length > 2 ? found : []
-  const text = pictures.reduce((rest, picture) => rest.replace(picture, ''), html)
-  const long = sections || pictures.length > 0
+  // las imágenes verticales van en una columna a la izquierda del texto; las apaisadas, a lo ancho
+  const { intro, wide, tall, rest, hasImages } = useDescription(html)
+  const long = sections || hasImages
+  // apaisadas: como mucho 700 px, alineadas a la izquierda y sin deformarse
+  const images = '[&_img]:block [&_img]:h-auto [&_img]:max-w-[min(100%,700px)]'
   const links = '[&_a]:underline [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:list-[square] [&_ul]:pl-5 [&_ul]:marker:text-naranja-400'
   const locked = inCart && pkg.disable_quantity
   const label = busy === pkg.id ? 'Añadiendo…' : locked ? 'En el carrito' : 'Añadir al carrito'
@@ -87,16 +88,17 @@ export default function PackageCard({ pkg, inCart, busy, onAdd }) {
                 <p className="mt-1 text-2xl font-bold text-naranja-400">{price(pkg.total_price, pkg.currency)}</p>
               </div>
             </div>
-            {pictures.length > 0 ? (
-              <div className="mt-4 grid gap-6 lg:grid-cols-[22rem_1fr] lg:gap-10">
-                <div
-                  className="space-y-2 [&_img]:mx-auto [&_img]:h-auto [&_img]:max-w-full"
-                  dangerouslySetInnerHTML={{ __html: pictures.join('') }}
-                />
-                <div
-                  className={`space-y-3 break-words leading-relaxed text-humo-300 [&>h4]:!mt-4 [&>h4]:text-base [&>h4]:text-humo-50 [&>h4+p]:!mt-1 [&_strong]:text-humo-50 ${links}`}
-                  dangerouslySetInnerHTML={{ __html: text }}
-                />
+            {tall ? (
+              <div className={`mt-4 space-y-3 break-words leading-relaxed text-humo-300 ${links}`}>
+                <div dangerouslySetInnerHTML={{ __html: intro }} />
+                {wide && <div className={images} dangerouslySetInnerHTML={{ __html: wide }} />}
+                <div className="grid items-start gap-6 lg:grid-cols-[20rem_1fr] lg:gap-10">
+                  <div className="space-y-2 [&_img]:h-auto [&_img]:max-w-full" dangerouslySetInnerHTML={{ __html: tall }} />
+                  <div
+                    className="space-y-3 [&>h4]:!mt-4 [&>h4]:text-base [&>h4]:text-humo-50 [&>h4+p]:!mt-1 [&>h4:first-child]:!mt-0 [&_strong]:text-humo-50"
+                    dangerouslySetInnerHTML={{ __html: rest }}
+                  />
+                </div>
               </div>
             ) : (
               <div
@@ -104,7 +106,7 @@ export default function PackageCard({ pkg, inCart, busy, onAdd }) {
                   sections
                     ? 'md:columns-2 md:gap-10 xl:columns-3 [&>h4]:mb-1 [&>h4]:break-after-avoid [&>h4]:text-base [&>h4]:text-humo-50 [&>h4+p]:break-inside-avoid [&>p]:mb-4 [&>p:first-child]:[column-span:all] [&>p:has(img)]:[column-span:all]'
                     : 'space-y-2'
-                } mt-4 break-words leading-relaxed text-humo-300 ${links}`}
+                } mt-4 break-words leading-relaxed text-humo-300 ${images} ${links}`}
                 dangerouslySetInnerHTML={{ __html: html }}
               />
             )}
