@@ -54,9 +54,13 @@ function Block({ title, body }) {
   )
 }
 
-// personajes decorativos de la sección informativa
-function Character({ src }) {
-  return <img src={src} alt="" loading="lazy" className="h-[270px] w-auto shrink-0 md:h-[330px]" />
+// personajes decorativos: los dos ocupan una columna del mismo ancho, así los textos miden igual
+function Character({ src, className }) {
+  return (
+    <div className="flex shrink-0 justify-center md:w-60">
+      <img src={src} alt="" loading="lazy" className={`w-auto ${className}`} />
+    </div>
+  )
 }
 
 // Bienvenida e información de la tienda
@@ -76,17 +80,18 @@ export default function ShopInfo() {
 
       <div className="mt-14 space-y-14 text-center md:text-left">
         <section className="flex flex-col items-center gap-6 md:flex-row md:gap-10">
-          <Character src="/tienda/personaje-dudas.webp" />
+          {/* esta imagen lleva los interrogantes encima: más alta para que el muñeco mida como el otro */}
+          <Character src="/tienda/personaje-dudas.webp" className="h-[320px] md:h-[390px]" />
           <Block {...BLOCKS[0]} />
         </section>
         {/* en móvil el personaje va encima; en escritorio, a la derecha */}
-        <section className="flex flex-col-reverse items-center gap-6 md:flex-row md:justify-between md:gap-10">
+        <section className="flex flex-col-reverse items-center gap-6 md:flex-row md:gap-10">
           <Block {...BLOCKS[1]} />
-          <Character src="/tienda/personaje-hijo-y-loro.webp" />
+          <Character src="/tienda/personaje-hijo-y-loro.webp" className="h-[260px] md:h-[310px]" />
         </section>
         <section>
           <Block {...BLOCKS[2]} />
-          <img src="/tienda/pirata-vagoneta-pagos.webp" alt="" loading="lazy" className="mt-6 w-full max-w-[760px]" />
+          <img src="/tienda/pirata-vagoneta-pagos.webp" alt="" loading="lazy" className="mx-auto mt-4 w-full max-w-[600px]" />
         </section>
       </div>
     </div>

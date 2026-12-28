@@ -157,7 +157,7 @@ export default function ShopPage() {
             <aside className="contents lg:sticky lg:top-24 lg:flex lg:max-h-[calc(100vh-7rem)] lg:flex-col lg:gap-4 lg:overflow-y-auto lg:[scrollbar-width:none]">
               <UserCard username={shop.username} onLogin={() => setAsking(true)} onLogout={shop.logout} />
 
-              <nav aria-label="Secciones de la tienda" className="flex flex-col gap-2 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:[scrollbar-width:none]">
+              <nav aria-label="Secciones de la tienda" className="flex flex-col gap-2 lg:shrink-0">
                 <button
                   type="button"
                   onClick={() => {
