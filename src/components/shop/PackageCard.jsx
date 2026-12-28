@@ -24,8 +24,9 @@ export default function PackageCard({ pkg, inCart, busy, onAdd }) {
   const variables = pkg.variables ?? []
   // con apartados (títulos en la descripción) la ventana se ensancha y el texto va en dos columnas
   const sections = html.includes('<h4')
-  // sin apartados pero con imágenes: también ancha, imágenes a la izquierda y texto a la derecha
-  const pictures = sections ? [] : (html.match(/<p>\s*(?:<img[^>]*>\s*)+<\/p>/g) ?? [])
+  // imágenes a la izquierda y texto a la derecha: si no hay apartados, o si hay varias imágenes (ocupan demasiado a lo ancho)
+  const found = html.match(/<p>\s*(?:<img[^>]*>\s*)+<\/p>/g) ?? []
+  const pictures = !sections || found.join('').split('<img').length > 2 ? found : []
   const text = pictures.reduce((rest, picture) => rest.replace(picture, ''), html)
   const long = sections || pictures.length > 0
   const links = '[&_a]:underline [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:list-[square] [&_ul]:pl-5 [&_ul]:marker:text-naranja-400'
@@ -93,7 +94,7 @@ export default function PackageCard({ pkg, inCart, busy, onAdd }) {
                   dangerouslySetInnerHTML={{ __html: pictures.join('') }}
                 />
                 <div
-                  className={`space-y-3 break-words leading-relaxed text-humo-300 [&_strong]:text-humo-50 ${links}`}
+                  className={`space-y-3 break-words leading-relaxed text-humo-300 [&>h4]:!mt-4 [&>h4]:text-base [&>h4]:text-humo-50 [&>h4+p]:!mt-1 [&_strong]:text-humo-50 ${links}`}
                   dangerouslySetInnerHTML={{ __html: text }}
                 />
               </div>
