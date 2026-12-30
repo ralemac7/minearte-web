@@ -55,6 +55,11 @@ export default function Footer() {
           <a href="/legal/" className="underline underline-offset-4 hover:text-naranja-300">
             Legal e info
           </a>
+          <span aria-hidden="true" className="mx-2">·</span>
+          {/* Enlace que puntúa en 40servidoresMC: comprueban que no lleve nofollow */}
+          <a href="https://www.40servidoresmc.es/" target="_blank" rel="noopener" className="hover:text-naranja-300">
+            40servidoresMC
+          </a>
         </p>
         <p>© {new Date().getFullYear()} Minearte Survival. Todos los derechos reservados.</p>
         <p className="mt-1">
