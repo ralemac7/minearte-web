@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { applyMeta, pageOf } from '../lib/seo'
+import { isWiki, loadWiki } from '../lib/wiki'
 
 // initialPage lo pasa el prerenderizado (en el servidor no existe window)
 export function usePage(initialPage) {
@@ -11,7 +12,8 @@ export function usePage(initialPage) {
   useEffect(() => {
     window.history.scrollRestoration = 'manual'
 
-    const show = (url) => {
+    const show = async (url) => {
+      if (isWiki(pageOf(url.pathname))) await loadWiki()
       const update = () => {
         flushSync(() => setPage(pageOf(url.pathname)))
         applyMeta(pageOf(url.pathname))

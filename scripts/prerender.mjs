@@ -4,9 +4,11 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
 import { PAGES, SITE } from '../src/lib/seo.js'
+import { WIKI } from '../src/data/wikiIndex.js'
 
 const template = readFileSync('dist/index.html', 'utf8')
-const { render } = await import(pathToFileURL(resolve('dist-ssr/entry-server.js')).href)
+const { render, loadWiki } = await import(pathToFileURL(resolve('dist-ssr/entry-server.js')).href)
+await loadWiki()
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
@@ -53,6 +55,8 @@ const jobs = [
   ['reglas', 'dist/reglas/index.html', true],
   ['postulaciones', 'dist/postulaciones/index.html', true],
   ['tienda', 'dist/tienda/index.html', false],
+  ['wiki', 'dist/wiki/index.html', true],
+  ...WIKI.map((c) => [`wiki/${c.slug}`, `dist/wiki/${c.slug}/index.html`, true]),
 ]
 for (const [page, file, prerender] of jobs) {
   mkdirSync(file.replace(/\/index\.html$/, ''), { recursive: true })

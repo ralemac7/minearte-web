@@ -22,6 +22,7 @@ export const NAV_LINKS = [
   { label: 'Características', href: '/#caracteristicas' },
   { label: 'Rangos', href: '/#rangos' },
   { label: 'FAQ', href: '/#faq' },
+  { label: 'Wiki', href: '/wiki/' },
   { label: 'Reglas', href: '/reglas/' },
   { label: 'Tienda', href: SERVER.shopUrl },
 ]

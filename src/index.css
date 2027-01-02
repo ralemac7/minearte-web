@@ -36,6 +36,95 @@
   }
 }
 
+/* texto de la wiki (sale de markdown, no admite clases en cada etiqueta) */
+.wiki-texto {
+  @apply leading-relaxed text-humo-300;
+}
+.wiki-texto > * + * {
+  @apply mt-4;
+}
+.wiki-texto h2 {
+  @apply mt-12 border-b border-carbon-700 pb-2 text-3xl text-humo-50;
+  scroll-margin-top: 6rem;
+}
+.wiki-texto > h2:first-child {
+  @apply mt-0;
+}
+.wiki-texto h3 {
+  @apply mt-8 text-xl text-humo-50;
+}
+.wiki-texto strong {
+  @apply font-bold text-humo-50;
+}
+.wiki-texto a {
+  @apply underline underline-offset-4 hover:text-naranja-300;
+}
+.wiki-texto ul {
+  @apply list-disc space-y-1.5 pl-5 marker:text-naranja-400;
+}
+.wiki-texto ol {
+  @apply list-decimal space-y-1.5 pl-5 marker:font-bold marker:text-naranja-400;
+}
+.wiki-texto code {
+  @apply rounded-control bg-carbon-700 px-1.5 py-0.5 text-[0.9em] text-humo-50;
+  font-family: ui-monospace, Consolas, monospace;
+}
+.wiki-texto blockquote {
+  @apply border-l-4 border-naranja-400 bg-carbon-800 px-4 py-3 text-humo-100;
+}
+.wiki-texto img {
+  @apply block h-auto w-full max-w-3xl;
+}
+.wiki-texto hr {
+  @apply border-carbon-700;
+}
+.wiki-texto .simbolo {
+  font-family: 'Segoe UI Symbol', 'Noto Sans Symbols 2', sans-serif;
+  font-size: 1.15em;
+}
+.wiki-texto .moneda {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.15em;
+  background: #ffd54a;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cellipse cx='12' cy='6' rx='8' ry='3.5'/%3E%3Cpath d='M4 6v12c0 2 3.6 3.5 8 3.5s8-1.5 8-3.5V6M4 12c0 2 3.6 3.5 8 3.5s8-1.5 8-3.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cellipse cx='12' cy='6' rx='8' ry='3.5'/%3E%3Cpath d='M4 6v12c0 2 3.6 3.5 8 3.5s8-1.5 8-3.5V6M4 12c0 2 3.6 3.5 8 3.5s8-1.5 8-3.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.wiki-texto .gema {
+  color: #c38bff;
+}
+.wiki-texto .runa {
+  color: #2ee6d6;
+}
+.wiki-tabla td.comun {
+  color: #6bd968;
+}
+.wiki-tabla td.rara {
+  color: #66c7ff;
+}
+.wiki-tabla td.epica {
+  color: #c38bff;
+}
+.wiki-tabla td.legendaria {
+  color: #ffd54a;
+}
+.wiki-tabla td[class] strong {
+  color: inherit;
+}
+.wiki-tabla {
+  @apply overflow-x-auto;
+}
+.wiki-tabla table {
+  @apply w-full border-collapse text-left text-[0.95rem];
+}
+.wiki-tabla th {
+  @apply border-b-2 border-naranja-400 bg-carbon-800 px-3 py-2 font-bold text-humo-50;
+}
+.wiki-tabla td {
+  @apply border-b border-carbon-700 px-3 py-2 align-top;
+}
+
 /* fundido al cambiar de página; el navbar se queda quieto */
 header.fixed {
   view-transition-name: navbar;

@@ -10,6 +10,8 @@ import ShopPage from './components/shop/ShopPage'
 import LegalPage from './components/LegalPage'
 import ApplyPage from './components/ApplyPage'
 import RulesPage from './components/RulesPage'
+import WikiPage from './components/WikiPage'
+import { isWiki } from './lib/wiki'
 import { useServerStatus } from './hooks/useServerStatus'
 import { usePage } from './hooks/usePage'
 
@@ -25,6 +27,8 @@ export default function App({ initialPage }) {
           <ShopPage />
         ) : page === 'legal' ? (
           <LegalPage />
+        ) : isWiki(page) ? (
+          <WikiPage page={page} />
         ) : page === 'reglas' ? (
           <RulesPage />
         ) : page === 'postulaciones' ? (
